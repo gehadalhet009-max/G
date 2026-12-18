@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050208">
+<title>قلبٌ لكِ</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050208;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  body{display:grid;place-items:center;background:radial-gradient(ellipse at center,#160817 0%,#08040c 42%,#020104 100%)}
+  #scene{position:relative;width:100vw;height:100dvh;overflow:hidden;display:grid;place-items:center;isolation:isolate}
+  #stars{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(1px 1px at 12% 22%,#ffd8f2 99%,transparent),radial-gradient(1px 1px at 78% 17%,#ff8bd3 99%,transparent),radial-gradient(1px 1px at 65% 73%,#fff 99%,transparent),radial-gradient(1px 1px at 28% 81%,#ffb1e2 99%,transparent),radial-gradient(1px 1px at 91% 55%,#fff 99%,transparent);background-size:230px 210px}
+  #start{position:absolute;inset:0;z-index:10;border:0;background:transparent;color:#f7d9ed;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;font-size:clamp(15px,3vw,19px);letter-spacing:.08em}
+  #start span{opacity:.78;animation:breathe 2.3s ease-in-out infinite}
+  #start small{font-size:11px;opacity:.45;letter-spacing:.18em}
+  @keyframes breathe{50%{opacity:.35;transform:scale(.97)}}
+  #heart{position:absolute;z-index:3;font-size:clamp(60px,13vw,110px);color:#ff65c7;opacity:0;transform:scale(.05);filter:drop-shadow(0 0 12px #ff35b9) drop-shadow(0 0 35px #ff39bc)}
+  #heart.pop{animation:heartPop 1.25s cubic-bezier(.15,.8,.2,1) forwards}
+  @keyframes heartPop{0%{opacity:0;transform:scale(.05)}45%{opacity:1;transform:scale(1.25)}70%{transform:scale(.88)}100%{opacity:1;transform:scale(1)}}
+  .burst{position:absolute;z-index:2;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#ffd5f0;box-shadow:0 0 10px 3px #ff54c5;animation:burst 1.15s ease-out forwards;pointer-events:none}
+  @keyframes burst{from{transform:translate(0,0) scale(.3);opacity:1}to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+  #wash{position:absolute;inset:0;background:#020104;opacity:0;z-index:4;pointer-events:none}
+  #wash.darken{animation:darken 2.4s ease-in forwards}
+  @keyframes darken{0%{opacity:0}100%{opacity:.98}}
+  #couple{position:absolute;z-index:5;opacity:0;transform:scale(.72);width:min(92vw,700px);text-align:center;transition:opacity 1.8s ease,transform 2.5s cubic-bezier(.16,1,.3,1);filter:drop-shadow(0 0 18px #ff55c5)}
+  #couple.show{opacity:1;transform:scale(1)}
+  pre{margin:0;white-space:pre;direction:ltr;text-align:center;font:clamp(8px,1.65vw,13px)/1.12 ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:.02em;background:linear-gradient(90deg,#ff8bd6,#ffd6f0,#ff4dbd,#ff9cde);background-size:250% 100%;color:transparent;background-clip:text;animation:shimmer 5s linear infinite}
+  @keyframes shimmer{to{background-position:250% 0}}
+  #message{margin-top:24px;color:#ffe3f4;font-size:clamp(17px,4vw,25px);letter-spacing:.04em;text-shadow:0 0 15px #ff56c4;opacity:0;transform:translateY(10px);transition:1.6s ease 1s}
+  #message.show{opacity:1;transform:translateY(0)}
+  #hint{position:absolute;bottom:24px;color:#cda9c2;font-size:11px;letter-spacing:.12em;opacity:0;transition:1s}
+  #hint.show{opacity:.65}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main id="scene" aria-label="مفاجأة قلب">
+  <div id="stars"></div>
+  <button id="start" aria-label="ابدئي المفاجأة">
+    <span>اضغطي هنا</span>
+    <small>JUST FOR YOU</small>
+  </button>
+  <div id="heart" aria-hidden="true">♥</div>
+  <div id="wash"></div>
+  <section id="couple" aria-live="polite">
+<pre>
+             01001000       01001001
+          0110  101101  0110  1010
+        0101      011010      0101
+       1010        1101        1010
+      0101       01  10         0101
+      1010      10    01        1010
+       0101    01      10      0101
+         1010  10      01   1010
+            010101    101010
+               1010010101
+             011010010110
+           0101  101101  0101
+          1010    0110    1010
+         0101      10      0101
+        1010       01       1010
+       0101        10        0101
+      1010         01         1010
+     0101          10          0101
+    1010           01           1010
+   0101            10            0101
+  1010             01             1010
+ 0101              10              0101
+ 1010             0101             1010
+  0101           101010           0101
+   1010         01010101         1010
+    0101       1010  0101       0101
+      1010    0101    1010    1010
+        01010101        01010101
+</pre>
+    <div id="message">كل هذا الضوء… لا يشبه دفء قربك.</div>
+  </section>
+  <div id="hint">A LITTLE UNIVERSE, JUST FOR YOU</div>
+</main>
+<script>
+const start=document.getElementById('start');
+const heart=document.getElementById('heart');
+const wash=document.getElementById('wash');
+const couple=document.getElementById('couple');
+const message=document.getElementById('message');
+const hint=document.getElementById('hint');
+let played=false;
+function fireworks(){
+  for(let i=0;i<76;i++){
+    const p=document.createElement('i');p.className='burst';
+    const angle=Math.PI*2*i/76+(Math.random()-.5)*.12;
+    const distance=90+Math.random()*Math.min(innerWidth,innerHeight)*.34;
+    p.style.setProperty('--x',Math.cos(angle)*distance+'px');
+    p.style.setProperty('--y',Math.sin(angle)*distance+'px');
+    p.style.animationDelay=(Math.random()*.18)+'s';
+    document.getElementById('scene').appendChild(p);
+    setTimeout(()=>p.remove(),1500);
+  }
+}
+start.addEventListener('click',()=>{
+  if(played)return;played=true;start.style.display='none';
+  heart.classList.add('pop');fireworks();
+  setTimeout(()=>{heart.style.transition='transform 2.2s cubic-bezier(.2,.8,.2,1),opacity 1.8s';heart.style.transform='scale(18)';heart.style.opacity='0';wash.classList.add('darken')},1550);
+  setTimeout(()=>{couple.classList.add('show');message.classList.add('show');hint.classList.add('show')},3600);
+});
+</script>
+</body>
+</html>
