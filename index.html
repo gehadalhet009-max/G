@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -714,7 +715,6 @@
       const len = ps * sx;
       const wid = ps * 0.62 * (1 - 0.35 * closed) * sy;
 
-      // Notched sakura petal silhouette
       const pathFn = (target) => {
         target.beginPath();
         target.moveTo(0, 0);
@@ -738,7 +738,6 @@
       cctx.fillStyle = grad;
       cctx.fill();
 
-      // Subtle rim light on upper-facing petals
       cctx.strokeStyle = rgbStr(COLORS.rimWarm[0], COLORS.rimWarm[1], COLORS.rimWarm[2], 0.32 * sun + 0.25 * flash);
       cctx.lineWidth = 0.7;
       cctx.stroke();
@@ -751,7 +750,6 @@
       kctx.restore();
     }
 
-    // Center stamens
     if (bloom > 0.35) {
       for (let k = 0; k < stamens.length; k++) {
         const st = stamens[k];
@@ -804,7 +802,6 @@
     const knotX = KNOT[0];
     const knotY = KNOT[1];
 
-    // Ribbon tails
     if (tailAmt > 0) {
       for (let ti = 0; ti < BOW_TAILS.length; ti++) {
         const [rawPts, width, off] = BOW_TAILS[ti];
@@ -824,7 +821,6 @@
       }
     }
 
-    // Bow loops & central knot
     if (bowAmt > 0) {
       const swayAng = 0.025 * Math.sin(phase + 0.6);
       cctx.save();
@@ -846,7 +842,6 @@
         drawStrokePath(cctx, kctx, pts, width * sx * 0.42, rgbStr(...COLORS.ribbonShine, 0.85), RIBBON_M, 0.95);
       }
 
-      // Knot center
       cctx.fillStyle = rgbStr(...COLORS.ribbonDark);
       cctx.beginPath();
       cctx.ellipse(0, 0, 5.2 * sx, 6.2 * sy, 0, 0, TAU);
@@ -872,7 +867,6 @@
   let lastTs = 0;
   let rafId = null;
 
-  // Realistic interactive spring-wave physics
   let swayPos = 0, swayVel = 0;
   let tailImpulse = 0, tailVel = 0;
   let wrapWave = 0, wrapVel = 0;
@@ -897,14 +891,12 @@
   }
 
   function triggerTouchImpulse(lx, ly, vxHint = 0, vyHint = 0, strength = 1.0) {
-    // Global bouquet sway impulse anchored at knot
     const hFactor = clamp((KNOT[1] - ly) / 260, -0.8, 1.3);
     const sidePush = (Math.abs(vxHint) > 1 ? Math.sign(vxHint) * 1.4 : (lx < KNOT[0] ? 1 : -1));
     swayVel += clamp((vxHint * 0.42 + sidePush * 24) * strength * Math.abs(hFactor), -95, 95);
     tailVel += clamp((vxHint * 0.35 + sidePush * 16) * strength, -65, 65);
     wrapVel += 12 * strength;
 
-    // Expanding wave ripple across bouquet
     ripples.push({
       x: lx,
       y: ly,
@@ -914,7 +906,6 @@
       life: 1.0,
     });
 
-    // Per-flower elastic radial push
     for (let i = 0; i < flowerMeta.length; i++) {
       const fm = flowerMeta[i];
       const fp = flowerPhys[i];
@@ -932,7 +923,6 @@
       fp.glow = Math.min(1.4, fp.glow + 0.9 * falloff * strength);
     }
 
-    // Burst delicate sakura petals from touch location
     const petalCount = Math.round(5 + 5 * strength);
     for (let k = 0; k < petalCount; k++) {
       const ang = Math.random() * TAU;
@@ -951,7 +941,6 @@
       });
     }
 
-    // Burst twinkling sparkles
     const spCount = Math.round(6 + 6 * strength);
     for (let k = 0; k < spCount; k++) {
       const ang = Math.random() * TAU;
@@ -969,22 +958,18 @@
   }
 
   function stepPhysics(dt) {
-    // Global stem sway spring (underdamped for soft natural rebound)
     const kSway = 26, cSway = 3.2;
     swayVel += (-kSway * swayPos - cSway * swayVel) * dt;
     swayPos += swayVel * dt;
 
-    // Ribbon tail secondary spring
     const kTail = 18, cTail = 2.6;
     tailVel += (-kTail * tailImpulse - cTail * tailVel) * dt;
     tailImpulse += tailVel * dt;
 
-    // Cellophane wrap rustle wave
     const kWrap = 38, cWrap = 4.2;
     wrapVel += (-kWrap * wrapWave - cWrap * wrapVel) * dt;
     wrapWave += wrapVel * dt;
 
-    // Expand ripples & impart cascading wave to flowers
     for (let i = ripples.length - 1; i >= 0; i--) {
       const rp = ripples[i];
       rp.r += rp.speed * dt;
@@ -1009,7 +994,6 @@
       }
     }
 
-    // Per-flower damped springs
     const kF = 44, cF = 4.8;
     const kR = 32, cR = 4.0;
     for (let i = 0; i < flowerPhys.length; i++) {
@@ -1023,7 +1007,6 @@
       fp.glow = Math.max(0, fp.glow - dt * 1.8);
     }
 
-    // Update burst petals
     for (let i = burstPetals.length - 1; i >= 0; i--) {
       const p = burstPetals[i];
       p.life -= p.decay * dt;
@@ -1038,7 +1021,6 @@
       p.spin += p.sv * dt;
     }
 
-    // Update burst sparkles
     for (let i = burstSparkles.length - 1; i >= 0; i--) {
       const sp = burstSparkles[i];
       sp.life -= sp.decay * dt;
@@ -1065,13 +1047,11 @@
     const flutter = gust * 0.16 * Math.sin(9 * phase);
     const wind = 5.5 * (Math.sin(phase) + 0.30 * Math.sin(2 * phase + 0.8)) + 10.0 * (gust + flutter) + swayPos;
 
-    // Clear offscreen scene buffers
     sceneCtx.fillStyle = "#000000";
     sceneCtx.fillRect(0, 0, cols, rows);
     kindCtx.fillStyle = kindColor(NONE_M);
     kindCtx.fillRect(0, 0, cols, rows);
 
-    // 1. Moon halo & full moon
     const moonGlow = smoothstep(...MOON_TIMES, seconds);
     const moonY = MOON_CENTER[1] + 16.0 * (1 - moonGlow);
     const breath = moonGlow * (1 + 0.14 * Math.sin(phase));
@@ -1104,7 +1084,6 @@
       kindCtx.fill();
     }
 
-    // 2. Dust motes
     for (let i = 0; i < dust.length; i++) {
       const d = dust[i];
       const age = (turn * d.life + d.phase) % 1;
@@ -1121,7 +1100,6 @@
       }
     }
 
-    // 3. Back falling petals
     const arrived = smoothstep(...PETAL_TIMES, seconds);
     for (const pp of PETAL_PATHS) {
       for (let part = 0; part < pp.loops; part++) {
@@ -1133,11 +1111,9 @@
       }
     }
 
-    // 4. Back cellophane wrap
     const wrapAmt = progress(WRAP_TIMES, seconds);
     drawWrap(sceneCtx, kindCtx, WRAP_BACK, wind, wrapAmt, phase + wrapWave * 0.25, false);
 
-    // 5. Lower stems
     const lowerAmt = progress(LOWER_STEM_TIMES, seconds);
     if (lowerAmt > 0) {
       for (let i = 0; i < LOWER_STEMS.length; i++) {
@@ -1153,7 +1129,6 @@
       }
     }
 
-    // 6. Bouquet branches
     const branchAmt = progress(BRANCH_TIMES, seconds);
     if (branchAmt > 0) {
       for (let i = 0; i < FLOWERS.length; i++) {
@@ -1171,7 +1146,6 @@
       }
     }
 
-    // 7. Leaves
     const leafAmt = progress(LEAF_TIMES, seconds);
     if (leafAmt > 0) {
       for (let i = 0; i < LEAVES.length; i++) {
@@ -1187,7 +1161,6 @@
       }
     }
 
-    // Compute live flower centers
     const livePlaces = new Array(FLOWERS.length);
     for (let i = 0; i < flowerMeta.length; i++) {
       const fm = flowerMeta[i];
@@ -1214,25 +1187,19 @@
       }
     };
 
-    // 8. Back & middle flowers
     drawFlowerLayer(-1);
     drawFlowerLayer(0);
 
-    // 9. Front cellophane wrap
     drawWrap(sceneCtx, kindCtx, WRAP_FRONT, wind, wrapAmt, phase + wrapWave * 0.4, true);
 
-    // 10. Foreground flowers
     drawFlowerLayer(1);
 
-    // 11. Wrap skirt
     drawWrap(sceneCtx, kindCtx, WRAP_SKIRT, wind, wrapAmt, phase + wrapWave * 0.3, true);
 
-    // 12. Purple satin bow & tails
     const bowAmt = progress(BOW_TIMES, seconds);
     const tailAmt = progress(TAIL_TIMES, seconds);
     drawBow(sceneCtx, kindCtx, wind, phase, gust + Math.abs(tailImpulse) * 0.06, bowAmt, tailAmt, sx, sy);
 
-    // 13. Twinkling sparkles around flowers
     for (let i = 0; i < sparkles.length; i++) {
       const sp = sparkles[i];
       if (seconds < sp.start) continue;
@@ -1254,7 +1221,6 @@
       kindCtx.fillRect(px - 0.7, py - 0.7, 1.4, 1.4);
     }
 
-    // 14. Front falling petals & storm petals
     for (const pp of PETAL_PATHS) {
       for (let part = 0; part < pp.loops; part++) {
         const age = (pp.start + (turn + part) / pp.loops) % 1;
@@ -1277,7 +1243,6 @@
       }
     }
 
-    // Interactive touch-released petals & sparkles
     for (let i = 0; i < burstPetals.length; i++) {
       const bp = burstPetals[i];
       drawFallingPetal(sceneCtx, kindCtx, bp.x, bp.y, bp.size, bp.light * clamp(bp.life * 1.4, 0, 1), bp.spin, sx, sy);
@@ -1299,7 +1264,6 @@
       kindCtx.fillRect(px - 0.8, py - 0.8, 1.6, 1.6);
     }
 
-    // Soft bloom glow pass on display canvas
     glowCtx.clearRect(0, 0, glowCanvas.width, glowCanvas.height);
     glowCtx.drawImage(sceneCanvas, 0, 0, glowCanvas.width, glowCanvas.height);
 
@@ -1312,7 +1276,6 @@
     ctx.drawImage(glowCanvas, 0, 0, displayW, displayH);
     ctx.restore();
 
-    // Read pixels & paint colored ASCII characters
     const colorData = sceneCtx.getImageData(0, 0, cols, rows).data;
     const kindData = kindCtx.getImageData(0, 0, cols, rows).data;
 
@@ -1358,7 +1321,6 @@
       }
     }
 
-    // Bottom-left HUD matching the original reel
     let bloomSum = 0;
     for (let i = 0; i < flowerMeta.length; i++) {
       bloomSum += clamp((seconds - flowerMeta[i].bloomStart) / BLOOM_TIMES[2], 0, 1);
@@ -1424,8 +1386,8 @@
   const btnCancel = document.getElementById("btn-cancel");
   const btnSave = document.getElementById("btn-save");
 
-  // Background soundtrack: keep Love story.mp3 beside this HTML file.
-  const soundtrack = new Audio("./Love%20story.mp3");
+  // Background soundtrack: keep Love story_converted.mp3 beside this HTML file.
+  const soundtrack = new Audio("./Love%20story_converted.mp3");
   soundtrack.loop = true;
   soundtrack.preload = "auto";
   soundtrack.volume = 0.65;
