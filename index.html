@@ -149,6 +149,7 @@
 </div>
 
 <div id="controls" aria-label="Animation controls">
+  <button class="ctrl-btn" id="btn-sound" type="button" aria-pressed="true">Sound On</button>
   <button class="ctrl-btn" id="btn-play" type="button" title="Space">Pause</button>
   <button class="ctrl-btn" id="btn-replay" type="button" title="R">Replay</button>
   <button class="ctrl-btn" id="btn-name" type="button">Edit Name</button>
@@ -1414,6 +1415,7 @@
   }
 
   // Controls
+  const btnSound = document.getElementById("btn-sound");
   const btnPlay = document.getElementById("btn-play");
   const btnReplay = document.getElementById("btn-replay");
   const btnName = document.getElementById("btn-name");
@@ -1422,15 +1424,53 @@
   const btnCancel = document.getElementById("btn-cancel");
   const btnSave = document.getElementById("btn-save");
 
+  // Background soundtrack: keep Love story.mp3 beside this HTML file.
+  const soundtrack = new Audio("./Love%20story.mp3");
+  soundtrack.loop = true;
+  soundtrack.preload = "auto";
+  soundtrack.volume = 0.65;
+  let soundEnabled = true;
+  let audioStarted = false;
+
+  function startSoundtrack() {
+    if (!soundEnabled || paused) return;
+    const playAttempt = soundtrack.play();
+    if (playAttempt && typeof playAttempt.then === "function") {
+      playAttempt.then(() => { audioStarted = true; }).catch(() => {
+        // Mobile browsers require a user gesture before audio can play.
+      });
+    } else {
+      audioStarted = true;
+    }
+  }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    btnSound.textContent = soundEnabled ? "Sound On" : "Sound Off";
+    btnSound.setAttribute("aria-pressed", String(soundEnabled));
+    if (soundEnabled) {
+      startSoundtrack();
+    } else {
+      soundtrack.pause();
+    }
+  }
+
   function togglePause() {
     paused = !paused;
     btnPlay.textContent = paused ? "Play" : "Pause";
+    if (paused) {
+      soundtrack.pause();
+    } else {
+      startSoundtrack();
+    }
   }
 
   function replay() {
     elapsed = 0;
     paused = false;
     btnPlay.textContent = "Pause";
+    try { soundtrack.currentTime = 0; } catch (_) {}
+    startSoundtrack();
   }
 
   function openModal() {
@@ -1455,6 +1495,7 @@
     if (saved) displayName = saved;
   } catch (_) {}
 
+  btnSound.addEventListener("click", toggleSound);
   btnPlay.addEventListener("click", togglePause);
   btnReplay.addEventListener("click", replay);
   btnName.addEventListener("click", openModal);
@@ -1479,6 +1520,7 @@
   });
 
   canvas.addEventListener("pointerdown", (e) => {
+    startSoundtrack();
     isPointerDown = true;
     const [lx, ly] = toLogical(e.clientX, e.clientY);
     lastPtrX = lx;
