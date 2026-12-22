@@ -6,51 +6,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ASCII Proposal — Moonlight Scene</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;background:#000;color:#e8e2ea;font-family:Consolas,"JetBrains Mono","Courier New",monospace;overflow:hidden;-webkit-font-smoothing:antialiased}
-#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000}
-canvas{display:block;max-width:100vw;max-height:100vh;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
-#controls{position:fixed;top:16px;right:16px;display:flex;gap:8px;z-index:20;opacity:.72;transition:opacity .25s ease}
-#controls:hover,#controls:focus-within{opacity:1}
-.ctrl-btn{background:rgba(20,14,24,.76);border:1px solid rgba(250,208,202,.28);color:#f6e7f7;font-family:inherit;font-size:12px;padding:7px 12px;border-radius:999px;cursor:pointer;backdrop-filter:blur(8px);transition:background .2s ease,border-color .2s ease,transform .15s ease;white-space:nowrap}
-.ctrl-btn:hover{background:rgba(92,62,122,.72);border-color:rgba(250,208,202,.6)}
-.ctrl-btn:active{transform:scale(.96)}
-#modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.74);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
-#modal-backdrop.open{display:flex}
-#modal{width:100%;max-width:360px;background:#120d16;border:1px solid rgba(196,168,238,.34);border-radius:16px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.8)}
-#modal h2{font-size:15px;font-weight:600;color:#fad0ca;margin-bottom:12px}
-#modal label{display:block;font-size:12px;color:#b8a3b4;margin-bottom:6px}
-#text-input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(196,168,238,.32);background:#0a070d;color:#f3e5f5;font-family:inherit;font-size:13px;outline:none;margin-bottom:14px}
-#text-input:focus{border-color:#c4a8ee}
-#choice-bar{position:fixed;bottom:64px;left:50%;transform:translateX(-50%) translateY(16px);display:flex;gap:12px;z-index:30;opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease;direction:rtl}
-#choice-bar.visible{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
-.choice-btn{padding:11px 22px;border-radius:999px;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;font-size:14px;font-weight:600;cursor:pointer;backdrop-filter:blur(10px);border:1px solid rgba(255,224,232,.45);transition:transform .16s ease,background .2s ease,box-shadow .2s ease;white-space:nowrap}
-.choice-btn:active{transform:scale(.95)}
-.choice-yes{background:rgba(214,118,152,.72);color:#fff6f9;box-shadow:0 0 24px rgba(255,168,198,.42)}
-.choice-yes:hover{background:rgba(235,134,170,.88);box-shadow:0 0 32px rgba(255,190,214,.65)}
-.choice-no{background:rgba(38,30,52,.78);color:#d8c8e2;border-color:rgba(186,168,214,.35)}
-.choice-no:hover{background:rgba(62,48,82,.9)}
-.modal-actions{display:flex;justify-content:flex-end;gap:8px}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; background: #000000; color: #e8e2ea;
+    font-family: Consolas, "JetBrains Mono", "Courier New", "DejaVu Sans Mono", Menlo, monospace;
+    overflow: hidden; -webkit-font-smoothing: antialiased;
+  }
+  #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #000000; }
+  canvas { display: block; max-width: 100vw; max-height: 100vh; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #controls { position: fixed; top: 16px; right: 16px; display: flex; gap: 8px; z-index: 20; opacity: 0.72; transition: opacity 0.25s ease; }
+  #controls:hover, #controls:focus-within { opacity: 1; }
+  .ctrl-btn {
+    background: rgba(20, 14, 24, 0.76); border: 1px solid rgba(250, 208, 202, 0.28); color: #f6e7f7;
+    font-family: inherit; font-size: 12px; padding: 7px 12px; border-radius: 999px; cursor: pointer;
+    backdrop-filter: blur(8px); transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease; white-space: nowrap;
+  }
+  .ctrl-btn:hover { background: rgba(92, 62, 122, 0.72); border-color: rgba(250, 208, 202, 0.6); }
+  .ctrl-btn:active { transform: scale(0.96); }
+  #modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.74); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 40; padding: 16px; }
+  #modal-backdrop.open { display: flex; }
+  #modal { width: 100%; max-width: 360px; background: #120d16; border: 1px solid rgba(196, 168, 238, 0.34); border-radius: 16px; padding: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8); }
+  #modal h2 { font-size: 15px; font-weight: 600; color: #fad0ca; margin-bottom: 12px; }
+  #modal label { display: block; font-size: 12px; color: #b8a3b4; margin-bottom: 6px; }
+  #text-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(196, 168, 238, 0.32); background: #0a070d; color: #f3e5f5; font-family: inherit; font-size: 13px; outline: none; margin-bottom: 14px; }
+  #text-input:focus { border-color: #c4a8ee; }
+  #choice-bar { position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%) translateY(16px); display: flex; gap: 12px; z-index: 30; opacity: 0; pointer-events: none; transition: opacity 0.45s ease, transform 0.45s ease; direction: rtl; }
+  #choice-bar.visible { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+  .choice-btn { padding: 11px 22px; border-radius: 999px; font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; backdrop-filter: blur(10px); border: 1px solid rgba(255, 224, 232, 0.45); transition: transform 0.16s ease, background 0.2s ease, box-shadow 0.2s ease; white-space: nowrap; }
+  .choice-btn:active { transform: scale(0.95); }
+  .choice-yes { background: rgba(214, 118, 152, 0.72); color: #fff6f9; box-shadow: 0 0 24px rgba(255, 168, 198, 0.42); }
+  .choice-yes:hover { background: rgba(235, 134, 170, 0.88); box-shadow: 0 0 32px rgba(255, 190, 214, 0.65); }
+  .choice-no { background: rgba(38, 30, 52, 0.78); color: #d8c8e2; border-color: rgba(186, 168, 214, 0.35); }
+  .choice-no:hover { background: rgba(62, 48, 82, 0.9); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 </style>
 </head>
 <body>
-
-<div id="stage">
-  <canvas id="ascii-canvas"></canvas>
-</div>
-
+<div id="stage"><canvas id="ascii-canvas"></canvas></div>
 <div id="choice-bar" role="group" aria-label="Proposal choice">
   <button class="choice-btn choice-yes" id="btn-yes" type="button">موافقة 💍</button>
   <button class="choice-btn choice-no" id="btn-no" type="button">لا 💔</button>
 </div>
-
 <div id="controls" aria-label="Animation controls">
   <button class="ctrl-btn" id="btn-sound" type="button" title="M">Sound On</button>
   <button class="ctrl-btn" id="btn-play" type="button" title="Space">Pause</button>
   <button class="ctrl-btn" id="btn-replay" type="button" title="R">Replay</button>
   <button class="ctrl-btn" id="btn-edit" type="button">Edit Text</button>
 </div>
-
 <div id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div id="modal">
     <h2 id="modal-title">Personalize Message</h2>
@@ -58,806 +60,410 @@ canvas{display:block;max-width:100vw;max-height:100vh;cursor:pointer;touch-actio
     <input id="text-input" type="text" maxlength="48" dir="auto" placeholder="من جهاد إلى مجهول" />
     <div class="modal-actions">
       <button class="ctrl-btn" id="btn-cancel" type="button">Cancel</button>
-      <button class="ctrl-btn" id="btn-save" type="button" style="background:rgba(110,90,158,.68);border-color:rgba(250,208,202,.52)">Save</button>
+      <button class="ctrl-btn" id="btn-save" type="button" style="background: rgba(110,90,158,0.68); border-color: rgba(250,208,202,0.52);">Save</button>
     </div>
   </div>
 </div>
-
 <script>
 (() => {
-"use strict";
-
-const FRAME_W=420.0;
-const FRAME_H=720.0;
-const TAU=Math.PI*2;
-
-const NONE_M=0,MOON_M=1,STAR_M=2,COUPLE_M=3,DRESS_M=4,RING_M=5,PHONE_M=6,PETAL_M=7,HEART_M=8,GROUND_M=9;
-
-const WORDS={
-[NONE_M]:"·.:",
-[MOON_M]:"moonlight",
-[STAR_M]:"*+·",
-[COUPLE_M]:"loveforever",
-[DRESS_M]:"alwayswithyou",
-[RING_M]:"diamond*+",
-[PHONE_M]:"0101#",
-[PETAL_M]:"sakurapetal",
-[HEART_M]:"heartlove",
-[GROUND_M]:"\\|/_-"
-};
-
-function mulberry32(seed){
-let a=seed>>>0;
-return()=>{
-a|=0x6D2B79F5;
-let t=Math.imul(a^(a>>>15),1|a);
-t=(t+Math.imul(t^(t>>>7),61|t))^t;
-return((t^(t>>>14))>>>0)/4294967296;
-};
-}
-
-const rng=mulberry32(77);
-const clamp=(v,lo,hi)=>v<lo?lo:v>hi?hi:v;
-const smoothstep=(lo,hi,v)=>{
-const t=clamp((v-lo)/(hi-lo),0,1);
-return t*t*(3-2*t);
-};
-const rgbStr=(r,g,b,a=1)=>
-a>=.999?`rgb(${r|0},${g|0},${b|0})`:`rgba(${r|0},${g|0},${b|0},${a.toFixed(3)})`;
-
-const stars=Array.from({length:82},()=>({
-x:rng()*FRAME_W,y:rng()*380,phase:rng()*TAU,
-rate:.7+rng()*2.2,size:.8+Math.pow(rng(),2.2)*3,
-warm:rng()>.45
-}));
-
-const particles=Array.from({length:34},(_,i)=>({
-isHeart:i<16,x:40+rng()*340,y:rng()*680,
-vy:-(12+rng()*26),drift:8+rng()*18,
-phase:rng()*TAU,size:i<16?7+rng()*10:8+rng()*11,
-alpha:.45+rng()*.55
-}));
-
-const bursts=[];
-
-const canvas=document.getElementById("ascii-canvas");
-const ctx=canvas.getContext("2d",{alpha:false});
-const sceneCanvas=document.createElement("canvas");
-const sceneCtx=sceneCanvas.getContext("2d",{willReadFrequently:true});
-const kindCanvas=document.createElement("canvas");
-const kindCtx=kindCanvas.getContext("2d",{willReadFrequently:true});
-const glowCanvas=document.createElement("canvas");
-const glowCtx=glowCanvas.getContext("2d");
-
-let displayW=420,displayH=720;
-let cols=76,rows=98;
-let cellW=5.5,cellH=7.3,fontPx=7.8;
-
-const kindColor=k=>{
-const v=k*25;
-return`rgb(${v},${v},${v})`;
-};
-
-function resize(){
-const vw=window.innerWidth,vh=window.innerHeight;
-const aspect=FRAME_W/FRAME_H;
-let h=vh,w=h*aspect;
-if(w>vw){w=vw;h=w/aspect}
-displayW=Math.max(260,Math.floor(w));
-displayH=Math.max(440,Math.floor(h));
-
-const dpr=Math.min(window.devicePixelRatio||1,2);
-canvas.width=Math.round(displayW*dpr);
-canvas.height=Math.round(displayH*dpr);
-canvas.style.width=`${displayW}px`;
-canvas.style.height=`${displayH}px`;
-ctx.setTransform(dpr,0,0,dpr,0,0);
-
-const targetCellH=clamp(displayH/100,5.6,9.0);
-cellH=targetCellH;
-cellW=cellH*.67;
-cols=Math.max(52,Math.floor(displayW/cellW));
-rows=Math.max(72,Math.floor(displayH/cellH));
-cellW=displayW/cols;
-cellH=displayH/rows;
-fontPx=Math.max(5.5,cellH*1.12);
-
-sceneCanvas.width=cols;
-sceneCanvas.height=rows;
-kindCanvas.width=cols;
-kindCanvas.height=rows;
-glowCanvas.width=Math.max(1,Math.floor(cols*.65));
-glowCanvas.height=Math.max(1,Math.floor(rows*.65));
-}
-
-function tagPoly(pts,fillStyle,kind,strokeStyle=null,lw=0,sx=1,sy=1){
-const trace=c=>{
-c.beginPath();
-c.moveTo(pts[0][0]*sx,pts[0][1]*sy);
-for(let i=1;i<pts.length;i++)c.lineTo(pts[i][0]*sx,pts[i][1]*sy);
-c.closePath();
-};
-trace(sceneCtx);
-sceneCtx.fillStyle=fillStyle;
-sceneCtx.fill();
-if(strokeStyle&&lw>0){
-sceneCtx.strokeStyle=strokeStyle;
-sceneCtx.lineWidth=lw;
-sceneCtx.stroke();
-}
-trace(kindCtx);
-kindCtx.fillStyle=kindColor(kind);
-kindCtx.fill();
-}
-
-function tagLine(x1,y1,x2,y2,width,color,kind,sx,sy){
-sceneCtx.save();kindCtx.save();
-sceneCtx.strokeStyle=color;
-sceneCtx.lineWidth=width;
-sceneCtx.lineCap="round";
-sceneCtx.beginPath();
-sceneCtx.moveTo(x1*sx,y1*sy);
-sceneCtx.lineTo(x2*sx,y2*sy);
-sceneCtx.stroke();
-kindCtx.strokeStyle=kindColor(kind);
-kindCtx.lineWidth=width;
-kindCtx.lineCap="round";
-kindCtx.beginPath();
-kindCtx.moveTo(x1*sx,y1*sy);
-kindCtx.lineTo(x2*sx,y2*sy);
-kindCtx.stroke();
-sceneCtx.restore();kindCtx.restore();
-}
-
-function tagCircle(x,y,r,fill,kind,sx,sy){
-sceneCtx.fillStyle=fill;
-sceneCtx.beginPath();
-sceneCtx.ellipse(x*sx,y*sy,r*sx,r*sy,0,0,TAU);
-sceneCtx.fill();
-kindCtx.fillStyle=kindColor(kind);
-kindCtx.beginPath();
-kindCtx.ellipse(x*sx,y*sy,r*sx,r*sy,0,0,TAU);
-kindCtx.fill();
-}
-
-function drawHeartShape(cctx,kctx,x,y,size,color,alpha,sx,sy){
-const s=size*sx*.55;
-const draw=c=>{
-c.save();
-c.translate(x*sx,y*sy);
-c.beginPath();
-c.moveTo(0,s*.65);
-c.bezierCurveTo(-s*1.15,s*.05,-s*1.05,-s*.85,0,-s*.25);
-c.bezierCurveTo(s*1.05,-s*.85,s*1.15,s*.05,0,s*.65);
-c.closePath();
-c.restore();
-};
-cctx.save();
-cctx.globalAlpha=alpha;
-draw(cctx);
-cctx.fillStyle=color;
-cctx.fill();
-cctx.restore();
-if(alpha>.2){
-draw(kctx);
-kctx.fillStyle=kindColor(HEART_M);
-kctx.fill();
-}
-}
-
-let displayName="من جهاد إلى مجهول";
-let paused=false,elapsed=0,lastTs=0,rafId=null;
-let ringFlare=0,coupleSway=0,coupleVel=0;
-let outcome=null,outcomeTime=0;
-
-function triggerTouch(lx,ly){
-ringFlare=Math.min(1.6,ringFlare+1);
-coupleVel+=(lx<FRAME_W*.5?1:-1)*18;
-for(let i=0;i<16;i++){
-const ang=Math.random()*TAU;
-const spd=28+Math.random()*78;
-bursts.push({
-x:lx+(Math.random()-.5)*14,
-y:ly+(Math.random()-.5)*14,
-vx:Math.cos(ang)*spd,
-vy:Math.sin(ang)*spd-24,
-isHeart:i%3===0,size:7+Math.random()*9,
-life:1,decay:.45+Math.random()*.4
-});
-}
-}
-
-function stepState(dt){
-ringFlare=Math.max(0,ringFlare-dt*1.5);
-if(outcome&&!paused)outcomeTime+=dt;
-coupleVel+=(-24*coupleSway-3.6*coupleVel)*dt;
-coupleSway+=coupleVel*dt;
-
-for(let i=0;i<particles.length;i++){
-const p=particles[i];
-p.y+=p.vy*dt;
-if(p.y<-20){
-p.y=FRAME_H+15;
-p.x=30+Math.random()*(FRAME_W-60);
-}
-}
-for(let i=bursts.length-1;i>=0;i--){
-const b=bursts[i];
-b.life-=b.decay*dt;
-if(b.life<=0){bursts.splice(i,1);continue}
-b.vx*=1-1.5*dt;
-b.vy+=(20-b.vy*.4)*dt;
-b.x+=b.vx*dt;
-b.y+=b.vy*dt;
-}
-}
-
-function renderFrame(seconds){
-const sx=cols/FRAME_W,sy=rows/FRAME_H;
-const lerp=(a,b,t)=>a+(b-a)*t;
-const intro=smoothstep(0,1.3,seconds);
-const baseKneel=smoothstep(1.6,3.8,seconds);
-const baseOffer=smoothstep(3.5,4.9,seconds);
-const breathe=Math.sin(seconds*1.6);
-
-if(!outcome&&seconds>=4.7)choiceBar.classList.add("visible");
-else choiceBar.classList.remove("visible");
-
-const isYes=outcome==="yes",isNo=outcome==="no";
-const yesReach=isYes?smoothstep(0,1.1,outcomeTime):0;
-const yesHasRing=isYes?smoothstep(.95,1.25,outcomeTime):0;
-const yesRaise=isYes?smoothstep(1.25,3,outcomeTime):0;
-const yesSparkle=isYes?smoothstep(2.4,3.5,outcomeTime):0;
-const yesStand=isYes?smoothstep(3.3,4.9,outcomeTime):0;
-const yesHug=isYes?smoothstep(4.6,6.2,outcomeTime):0;
-
-const noDrop=isNo?smoothstep(.15,.95,outcomeTime):0;
-const noBounce=isNo?Math.sin(clamp((outcomeTime-.95)/.45,0,1)*Math.PI)*14:0;
-const noStand=isNo?smoothstep(1.6,3.2,outcomeTime):0;
-const noWalk=isNo?smoothstep(3.3,7.6,outcomeTime):0;
-const walkStride=isNo&&outcomeTime>3.2?Math.sin((outcomeTime-3.2)*5.2):0;
-
-const kneelAmt=isYes?baseKneel*(1-yesStand):(isNo?baseKneel*(1-noStand):baseKneel);
-const offerAmt=isYes?baseOffer*(1-smoothstep(1.2,2.2,outcomeTime)):(isNo?baseOffer*(1-smoothstep(1,2,outcomeTime)):baseOffer);
-const sparkleFinale=yesSparkle;
-
-sceneCtx.fillStyle="#000";
-sceneCtx.fillRect(0,0,cols,rows);
-kindCtx.fillStyle=kindColor(NONE_M);
-kindCtx.fillRect(0,0,cols,rows);
-
-const mx=210,my=148,mr=78;
-const moonGlowBoost=1+.42*yesSparkle;
-const halo=sceneCtx.createRadialGradient(mx*sx,my*sy,mr*.32*sx,mx*sx,my*sy,mr*2.55*moonGlowBoost*sx);
-if(isNo){
-const mMix=smoothstep(.5,3,outcomeTime);
-halo.addColorStop(0,`rgba(${Math.round(lerp(232,162,mMix))},${Math.round(lerp(162,168,mMix))},${Math.round(lerp(190,224,mMix))},${.45*intro})`);
-halo.addColorStop(.5,`rgba(110,118,176,${.22*intro})`);
-}else{
-halo.addColorStop(0,`rgba(248,184,206,${(.48+.22*yesSparkle)*intro})`);
-halo.addColorStop(.5,`rgba(156,112,176,${.22*intro})`);
-}
-halo.addColorStop(1,"rgba(0,0,0,0)");
-sceneCtx.fillStyle=halo;
-sceneCtx.fillRect(0,0,cols,rows);
-
-const moonGrad=sceneCtx.createRadialGradient((mx-18)*sx,(my-20)*sy,5,mx*sx,my*sy,mr*sx);
-moonGrad.addColorStop(0,isNo?`rgba(222,226,246,${.92*intro})`:`rgba(255,238,228,${.96*intro})`);
-moonGrad.addColorStop(.65,isNo?`rgba(164,174,210,${.76*intro})`:`rgba(232,190,202,${.80*intro})`);
-moonGrad.addColorStop(1,isNo?`rgba(104,114,158,${.52*intro})`:`rgba(168,118,148,${.54*intro})`);
-tagCircle(mx,my,mr,moonGrad,MOON_M,sx,sy);
-
-for(let i=0;i<stars.length;i++){
-const st=stars[i];
-const tw=.3+.7*Math.pow(.5+.5*Math.sin(seconds*st.rate+st.phase),2.5);
-const col=st.warm&&!isNo?rgbStr(255,224,210,tw*intro):rgbStr(202,206,255,tw*intro);
-sceneCtx.fillStyle=col;
-const r=st.size*(.38+.16*yesSparkle);
-sceneCtx.fillRect(st.x*sx-r,st.y*sy-r,r*2,r*2);
-if(tw>.55){
-kindCtx.fillStyle=kindColor(STAR_M);
-kindCtx.fillRect(st.x*sx-.5,st.y*sy-.5,1,1);
-}
-}
-
-const branchColor=rgbStr(118,86,98,intro);
-tagLine(-10,32,122,82,2.2*sx,branchColor,GROUND_M,sx,sy);
-tagLine(52,54,92,108,1.5*sx,branchColor,GROUND_M,sx,sy);
-const branchBlooms=[[34,48,15],[74,64,17],[112,80,14],[92,108,12],[54,76,11]];
-for(const[bx,by,br]of branchBlooms){
-const swayX=Math.sin(seconds*1.4+bx*.05)*3;
-const bGrad=sceneCtx.createRadialGradient((bx+swayX)*sx,by*sy,1,(bx+swayX)*sx,by*sy,br*sx);
-bGrad.addColorStop(0,`rgba(255,212,222,${.95*intro})`);
-bGrad.addColorStop(1,`rgba(182,110,132,${.65*intro})`);
-tagCircle(bx+swayX,by,br,bGrad,PETAL_M,sx,sy);
-}
-
-const groundY=548;
-const gGrad=sceneCtx.createLinearGradient(0,groundY*sy,0,FRAME_H*sy);
-gGrad.addColorStop(0,isNo?`rgba(104,110,148,${.46*intro})`:`rgba(146,108,136,${.48*intro})`);
-gGrad.addColorStop(.28,`rgba(62,48,78,${.32*intro})`);
-gGrad.addColorStop(1,"rgba(18,12,22,0)");
-sceneCtx.fillStyle=gGrad;
-sceneCtx.fillRect(0,groundY*sy,cols,(FRAME_H-groundY)*sy);
-kindCtx.fillStyle=kindColor(GROUND_M);
-kindCtx.fillRect(0,groundY*sy,cols,36*sy);
-
-const refGrad=sceneCtx.createRadialGradient(210*sx,(groundY+12)*sy,4,210*sx,(groundY+12)*sy,128*sx);
-refGrad.addColorStop(0,isNo?`rgba(176,184,224,${.36*intro})`:`rgba(252,208,218,${(.46+.2*yesSparkle)*intro})`);
-refGrad.addColorStop(1,"rgba(0,0,0,0)");
-sceneCtx.fillStyle=refGrad;
-sceneCtx.fillRect(50*sx,(groundY-4)*sy,320*sx,68*sy);
-
-const lean=coupleSway*.4;
-const manColor=rgbStr(192,178,224,intro);
-const manRim=rgbStr(255,222,214,intro*.88);
-const womanColor=rgbStr(242,186,204,intro);
-const womanRim=rgbStr(255,234,240,intro*.92);
-
-const hugOffsetX=114*yesHug;
-const walkOffsetX=-260*noWalk;
-const manFootX=132+lean*.4+hugOffsetX+walkOffsetX;
-const facingDir=isNo&&outcomeTime>3.1?-1:1;
-
-const hipX=lerp(manFootX,manFootX+12*facingDir,kneelAmt);
-const hipY=lerp(groundY-126,groundY-58,kneelAmt);
-const mShX=lerp(hipX+2*facingDir,hipX+20*facingDir,kneelAmt)+lean*.3;
-const headDrop=isNo&&outcomeTime>.6&&outcomeTime<3.4?10:0;
-const mShY=lerp(groundY-224,groundY-148,kneelAmt)+breathe*1.1;
-
-const sBack=walkStride*24,sFront=-walkStride*24;
-const bKneeX=lerp(manFootX-6+sBack*.5,manFootX-10,kneelAmt);
-const bKneeY=lerp(groundY-64,groundY-10,kneelAmt);
-const bFootX=lerp(manFootX-10+sBack,manFootX-42,kneelAmt);
-const bFootY=lerp(groundY-4-Math.max(0,walkStride)*8,groundY-8,kneelAmt);
-tagLine(hipX-6,hipY,bKneeX,bKneeY,12*sx,manColor,COUPLE_M,sx,sy);
-tagLine(bKneeX,bKneeY,bFootX,bFootY,11*sx,manColor,COUPLE_M,sx,sy);
-
-const fKneeX=lerp(manFootX+10+sFront*.5,manFootX+42,kneelAmt);
-const fKneeY=lerp(groundY-62,groundY-48,kneelAmt);
-const fFootX=lerp(manFootX+12+sFront,manFootX+44,kneelAmt);
-const fFootY=groundY-4-Math.max(0,-walkStride)*8;
-tagLine(hipX+8,hipY,fKneeX,fKneeY,12*sx,manColor,COUPLE_M,sx,sy);
-tagLine(fKneeX,fKneeY,fFootX,fFootY,11*sx,manColor,COUPLE_M,sx,sy);
-
-tagPoly([[hipX-15,hipY+4],[hipX+15,hipY+4],[mShX+20,mShY],[mShX-19,mShY]],manColor,COUPLE_M,manRim,.85,sx,sy);
-tagCircle(mShX+lerp(2,9,kneelAmt)*facingDir,mShY-26+headDrop*.5,18.5,rgbStr(226,210,238,intro),COUPLE_M,sx,sy);
-
-const mOfferX=lerp(mShX+16*facingDir,mShX+68,offerAmt)+lean*.35;
-const mOfferY=lerp(mShY+44,mShY-4,offerAmt)+breathe*1.1;
-
-if(yesHug>.05){
-tagLine(mShX+16,mShY+10,mShX+48*yesHug+12,mShY+34,8.2*sx,manColor,COUPLE_M,sx,sy);
-tagLine(mShX-14,mShY+12,mShX+34*yesHug,mShY+42,7.6*sx,manColor,COUPLE_M,sx,sy);
-}else{
-tagLine(mShX+14*facingDir,mShY+10,mOfferX,mOfferY,7.8*sx,manColor,COUPLE_M,sx,sy);
-const mPhoneX=mShX-8*facingDir+offerAmt*10;
-const mPhoneY=mShY+38+breathe*.8;
-tagLine(mShX-12*facingDir,mShY+14,mPhoneX-4*facingDir,mPhoneY+6,6.8*sx,manColor,COUPLE_M,sx,sy);
-tagPoly([[mPhoneX-4,mPhoneY-9],[mPhoneX+8,mPhoneY-12],[mPhoneX+11,mPhoneY+4],[mPhoneX-1,mPhoneY+7]],rgbStr(156,224,255,intro),PHONE_M,"rgba(255,255,255,.9)",.8,sx,sy);
-}
-
-const wx=290-lean*.3-14*yesHug;
-const wShY=groundY-184+breathe*1.2;
-const wHeadY=groundY-210+breathe*1.2;
-
-tagPoly([[wx-12,groundY-154],[wx+12,groundY-154],[wx+24,groundY-94],[wx+46,groundY-4],[wx-38,groundY-4],[wx-22,groundY-94]],womanColor,DRESS_M,womanRim,.9,sx,sy);
-tagPoly([[wx-14,wShY],[wx+14,wShY],[wx+12,groundY-152],[wx-12,groundY-152]],rgbStr(252,208,220,intro),DRESS_M,womanRim,.8,sx,sy);
-tagCircle(wx-2,wHeadY,16,rgbStr(255,226,234,intro),DRESS_M,sx,sy);
-tagPoly([[wx+3,wHeadY-14],[wx+18,wHeadY-4],[wx+28,wHeadY+26],[wx+15,wHeadY+52],[wx+4,wHeadY+22]],rgbStr(210,148,174,intro),COUPLE_M,null,0,sx,sy);
-
-if(yesHug>.05){
-tagLine(wx+8,wShY+12,wx-36*yesHug+8,wShY+32,6.2*sx,womanColor,DRESS_M,sx,sy);
-}else{
-tagLine(wx+8,wShY+10,wx+22,wShY+34+breathe,5.8*sx,womanColor,DRESS_M,sx,sy);
-}
-
-const handStart=[wx-18,wShY+36];
-const handOffer=[mOfferX+4,mOfferY-4];
-const handMoon=[mx+18,my+mr-4];
-let wHandX=lerp(handStart[0],handOffer[0],yesReach);
-let wHandY=lerp(handStart[1],handOffer[1],yesReach);
-const arcOut=Math.sin(yesRaise*Math.PI)*28;
-wHandX=lerp(wHandX,handMoon[0],yesRaise)-arcOut*.45;
-wHandY=lerp(wHandY,handMoon[1],yesRaise);
-const elbowX=lerp(wx-10,wHandX,.48)-8*(1-yesRaise);
-const elbowY=lerp(wShY+8,wHandY,.50)+10*(1-yesRaise);
-tagLine(wx-10,wShY+8,elbowX,elbowY,6.4*sx,womanColor,DRESS_M,sx,sy);
-tagLine(elbowX,elbowY,wHandX,wHandY,5.6*sx,womanRim,DRESS_M,sx,sy);
-tagCircle(wHandX,wHandY,4.4,rgbStr(255,232,238,intro),DRESS_M,sx,sy);
-
-if(offerAmt>.08&&!isNo){
-tagPoly([[mOfferX-6,mOfferY-2],[mOfferX+6,mOfferY-2],[mOfferX+7,mOfferY+6],[mOfferX-7,mOfferY+6]],rgbStr(92,62,128,offerAmt),COUPLE_M,"rgba(220,196,248,.85)",.65,sx,sy);
-}
-
-if(baseOffer>.12){
-let rx=mOfferX,ry=mOfferY-6,ringAlpha=baseOffer;
-if(isYes){
-rx=lerp(mOfferX,wHandX,yesHasRing);
-ry=lerp(mOfferY-6,wHandY-5,yesHasRing);
-}else if(isNo){
-rx=lerp(mOfferX,mOfferX+8,noDrop);
-ry=lerp(mOfferY-6,groundY-6,noDrop*noDrop)-noBounce;
-ringAlpha=lerp(1,.35,smoothstep(1.2,4.5,outcomeTime));
-}
-
-const bigPulse=(.76+.24*Math.sin(seconds*5.8))*(1+1.45*yesSparkle+.6*ringFlare);
-const glowRadius=(24+56*yesSparkle+20*ringFlare)*bigPulse*(isNo?.55:1);
-const dGlow=sceneCtx.createRadialGradient(rx*sx,ry*sy,1,rx*sx,ry*sy,glowRadius*sx);
-dGlow.addColorStop(0,`rgba(255,254,244,${clamp(.98*ringAlpha,0,1)})`);
-dGlow.addColorStop(.28,isNo?`rgba(176,184,224,${.32*ringAlpha})`:`rgba(255,222,238,${clamp((.55+.35*yesSparkle)*ringAlpha,0,1)})`);
-dGlow.addColorStop(.65,`rgba(218,176,255,${clamp(.32*yesSparkle*ringAlpha,0,1)})`);
-dGlow.addColorStop(1,"rgba(0,0,0,0)");
-sceneCtx.fillStyle=dGlow;
-sceneCtx.fillRect((rx-glowRadius)*sx,(ry-glowRadius)*sy,glowRadius*2*sx,glowRadius*2*sy);
-
-tagCircle(rx,ry,(4.2+2.8*yesSparkle+1.4*ringFlare)*(isNo?.72:1),rgbStr(255,252,238,ringAlpha),RING_M,sx,sy);
-
-const arm1=(11+48*yesSparkle+18*ringFlare)*(.8+.2*Math.sin(seconds*6.5))*sx*.72*(isNo?.45:1);
-const arm2=arm1*.66;
-sceneCtx.save();
-sceneCtx.strokeStyle=`rgba(255,248,236,${clamp(.96*ringAlpha,0,1)})`;
-sceneCtx.lineWidth=1.2+.8*yesSparkle;
-sceneCtx.beginPath();
-sceneCtx.moveTo(rx*sx-arm1,ry*sy);
-sceneCtx.lineTo(rx*sx+arm1,ry*sy);
-sceneCtx.moveTo(rx*sx,ry*sy-arm1);
-sceneCtx.lineTo(rx*sx,ry*sy+arm1);
-sceneCtx.stroke();
-
-if(yesSparkle>.1||ringFlare>.1){
-sceneCtx.strokeStyle=`rgba(255,214,232,${clamp(.85*yesSparkle+.5*ringFlare,0,1)})`;
-sceneCtx.lineWidth=.95;
-sceneCtx.beginPath();
-sceneCtx.moveTo(rx*sx-arm2,ry*sy-arm2);
-sceneCtx.lineTo(rx*sx+arm2,ry*sy+arm2);
-sceneCtx.moveTo(rx*sx-arm2,ry*sy+arm2);
-sceneCtx.lineTo(rx*sx+arm2,ry*sy-arm2);
-sceneCtx.stroke();
-}
-sceneCtx.restore();
-
-if(yesSparkle>.05){
-for(let k=0;k<14;k++){
-const ang=seconds*(1.3+(k%3)*.35)+(TAU*k)/14;
-const dist=16+((k*15)%44)+Math.sin(seconds*4+k)*7;
-const ox=rx+Math.cos(ang)*dist;
-const oy=ry+Math.sin(ang)*dist;
-const op=(.4+.6*Math.pow(.5+.5*Math.sin(seconds*7+k*1.9),2))*yesSparkle;
-if(op>.25)tagCircle(ox,oy,2.2+1.6*op,rgbStr(255,236,224,op),STAR_M,sx,sy);
-}
-}
-}
-
-for(let i=0;i<particles.length;i++){
-const p=particles[i];
-const px=p.x+Math.sin(seconds*1.2+p.phase)*p.drift;
-const py=p.y;
-if(p.isHeart){
-drawHeartShape(sceneCtx,kindCtx,px,py,p.size,rgbStr(255,168,198),p.alpha*intro*.82,sx,sy);
-}else{
-sceneCtx.fillStyle=rgbStr(250,202,212,p.alpha*intro*.72);
-sceneCtx.beginPath();
-sceneCtx.ellipse(px*sx,py*sy,p.size*.42*sx,p.size*.24*sy,p.phase+seconds,0,TAU);
-sceneCtx.fill();
-kindCtx.fillStyle=kindColor(PETAL_M);
-kindCtx.fillRect(px*sx-.5,py*sy-.5,1,1);
-}
-}
-
-for(let i=0;i<bursts.length;i++){
-const b=bursts[i];
-if(b.isHeart){
-drawHeartShape(sceneCtx,kindCtx,b.x,b.y,b.size,rgbStr(255,184,210),clamp(b.life,0,1),sx,sy);
-}else{
-tagCircle(b.x,b.y,b.size*.28,rgbStr(255,236,224,clamp(b.life*1.2,0,1)),STAR_M,sx,sy);
-}
-}
-
-glowCtx.clearRect(0,0,glowCanvas.width,glowCanvas.height);
-glowCtx.drawImage(sceneCanvas,0,0,glowCanvas.width,glowCanvas.height);
-
-ctx.fillStyle="#000";
-ctx.fillRect(0,0,displayW,displayH);
-ctx.save();
-ctx.globalAlpha=.44;
-ctx.filter="blur(11px)";
-ctx.drawImage(glowCanvas,0,0,displayW,displayH);
-ctx.restore();
-
-const colorData=sceneCtx.getImageData(0,0,cols,rows).data;
-const kindData=kindCtx.getImageData(0,0,cols,rows).data;
-
-ctx.font=`bold ${fontPx.toFixed(1)}px Consolas,"JetBrains Mono","Courier New",monospace`;
-ctx.textAlign="center";
-ctx.textBaseline="middle";
-
-let lettersCount=0;
-for(let r=0;r<rows;r++){
-const cy=(r+.5)*cellH;
-for(let c=0;c<cols;c++){
-const idx=(r*cols+c)*4;
-const rr=colorData[idx],gg=colorData[idx+1],bb=colorData[idx+2];
-const maxC=rr>gg?(rr>bb?rr:bb):(gg>bb?gg:bb);
-if(maxC<14)continue;
-const kind=clamp(Math.round(kindData[idx]/25),0,9);
-const pool=WORDS[kind]||WORDS[NONE_M];
-const ch=pool[(c+5*r)%pool.length];
-const boost=kind===RING_M?1.55:1.3;
-const fr=Math.min(255,Math.round(rr*boost));
-const fg=Math.min(255,Math.round(gg*boost));
-const fb=Math.min(255,Math.round(bb*boost));
-ctx.fillStyle=`rgb(${fr},${fg},${fb})`;
-ctx.fillText(ch,(c+.5)*cellW,cy);
-lettersCount++;
-}
-}
-
-const hudSize=clamp(displayW*.036,12,16);
-const margin=Math.round(displayW*.055);
-const lineH=Math.round(hudSize*1.38);
-const baseTop=displayH-margin-lineH*2;
-const isArabic=/[\u0600-\u06FF]/.test(displayName);
-ctx.save();
-ctx.direction=isArabic?"rtl":"ltr";
-ctx.textAlign=isArabic?"end":"left";
-ctx.textBaseline="top";
-ctx.font=isArabic?`600 ${Math.round(hudSize*1.18)}px "Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif`:`600 ${hudSize}px Consolas,"JetBrains Mono","Courier New",monospace`;
-ctx.fillStyle="rgb(252,222,230)";
-ctx.shadowColor="rgba(0,0,0,.92)";
-ctx.shadowBlur=9;
-ctx.fillText(displayName,margin,baseTop-3);
-ctx.restore();
-
-ctx.textAlign="left";
-ctx.textBaseline="top";
-ctx.font=`400 ${Math.round(hudSize*.88)}px Consolas,"JetBrains Mono","Courier New",monospace`;
-ctx.fillStyle="rgb(148,132,148)";
-ctx.fillText(`letters ${lettersCount.toLocaleString()}`,margin,baseTop+lineH);
-}
-
-// Audio system
-let audioCtx=null;
-let masterGain=null;
-let musicTimer=null;
-let soundEnabled=false;
-let noteStep=0;
-
-const CHORD_ARPS=[
-[220,329.63,440,523.25,493.88,392],
-[174.61,261.63,349.23,440,523.25,440],
-[130.81,261.63,329.63,392,523.25,392],
-[196,293.66,392,493.88,440,329.63]
-];
-
-// أغنيتنا: يجب أن يكون الملف بجانب index.html
-const proposalSong=new Audio("./Love%20story_converted.mp3");
-proposalSong.preload="auto";
-proposalSong.loop=false;
-
-function playNote(freq,dur=2.6,vol=.08){
-if(!audioCtx||!masterGain)return;
-const now=audioCtx.currentTime;
-const osc=audioCtx.createOscillator();
-const env=audioCtx.createGain();
-const filt=audioCtx.createBiquadFilter();
-osc.type="triangle";
-osc.frequency.setValueAtTime(freq,now);
-filt.type="lowpass";
-filt.frequency.setValueAtTime(1400,now);
-filt.frequency.exponentialRampToValueAtTime(380,now+dur);
-env.gain.setValueAtTime(.0001,now);
-env.gain.linearRampToValueAtTime(vol,now+.05);
-env.gain.exponentialRampToValueAtTime(.0001,now+dur);
-osc.connect(filt);
-filt.connect(env);
-env.connect(masterGain);
-osc.start(now);
-osc.stop(now+dur+.05);
-}
-
-function startPiano(){
-if(!audioCtx){
-const AC=window.AudioContext||window.webkitAudioContext;
-if(!AC)return;
-audioCtx=new AC();
-masterGain=audioCtx.createGain();
-masterGain.gain.setValueAtTime(.55,audioCtx.currentTime);
-masterGain.connect(audioCtx.destination);
-}
-if(audioCtx.state==="suspended")audioCtx.resume().catch(()=>{});
-soundEnabled=true;
-btnSound.textContent="Sound Off";
-
-if(musicTimer)clearInterval(musicTimer);
-
-const tickNote=()=>{
-if(!soundEnabled||paused)return;
-const ci=Math.floor(noteStep/6)%CHORD_ARPS.length;
-const ai=noteStep%6;
-playNote(CHORD_ARPS[ci][ai],ai===0?3.5:2.2,ai===0?.1:.06);
-noteStep++;
-};
-tickNote();
-musicTimer=setInterval(tickNote,600);
-}
-
-function stopPiano(){
-soundEnabled=false;
-if(musicTimer){
-clearInterval(musicTimer);
-musicTimer=null;
-}
-if(audioCtx&&masterGain){
-masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-masterGain.gain.setTargetAtTime(0,audioCtx.currentTime,.025);
-}
-btnSound.textContent="Sound On";
-}
-
-function restorePiano(){
-if(audioCtx&&masterGain){
-masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-masterGain.gain.setTargetAtTime(.55,audioCtx.currentTime,.08);
-}
-startPiano();
-}
-
-function playProposalSong(){
-stopPiano();
-proposalSong.pause();
-proposalSong.currentTime=0;
-proposalSong.volume=1;
-proposalSong.play().catch(error=>{
-console.warn("تعذر تشغيل الأغنية:",error);
-});
-}
-
-function stopAllMusic(){
-stopPiano();
-proposalSong.pause();
-proposalSong.currentTime=0;
-}
-
-function toggleSound(){
-if(soundEnabled){
-stopPiano();
-}else{
-if(outcome==="yes")return;
-startPiano();
-}
-}
-
-function tick(ts){
-if(!lastTs)lastTs=ts;
-const dt=Math.min(.05,(ts-lastTs)/1000);
-lastTs=ts;
-stepState(dt);
-if(!paused)elapsed+=dt;
-renderFrame(elapsed);
-rafId=requestAnimationFrame(tick);
-}
-
-// Controls
-const btnSound=document.getElementById("btn-sound");
-const btnPlay=document.getElementById("btn-play");
-const btnReplay=document.getElementById("btn-replay");
-const btnEdit=document.getElementById("btn-edit");
-const choiceBar=document.getElementById("choice-bar");
-const btnYes=document.getElementById("btn-yes");
-const btnNo=document.getElementById("btn-no");
-const backdrop=document.getElementById("modal-backdrop");
-const textInput=document.getElementById("text-input");
-const btnCancel=document.getElementById("btn-cancel");
-const btnSave=document.getElementById("btn-save");
-
-try{
-const saved=localStorage.getItem("proposal_ascii_text");
-if(saved)displayName=saved;
-}catch(_){}
-
-function togglePause(){
-paused=!paused;
-btnPlay.textContent=paused?"Play":"Pause";
-}
-
-function replay(){
-stopAllMusic();
-elapsed=0;
-outcome=null;
-outcomeTime=0;
-ringFlare=0;
-coupleSway=0;
-coupleVel=0;
-bursts.length=0;
-choiceBar.classList.remove("visible");
-paused=false;
-btnPlay.textContent="Pause";
-lastTs=0;
-}
-
-function openModal(){
-textInput.value=displayName;
-backdrop.classList.add("open");
-setTimeout(()=>textInput.focus(),20);
-}
-
-function closeModal(){
-backdrop.classList.remove("open");
-}
-
-function saveText(){
-const val=textInput.value.trim();
-displayName=val||"من جهاد إلى مجهول";
-try{localStorage.setItem("proposal_ascii_text",displayName)}catch(_){}
-closeModal();
-}
-
-btnSound.addEventListener("click",e=>{
-e.stopPropagation();
-toggleSound();
-});
-
-btnPlay.addEventListener("click",togglePause);
-btnReplay.addEventListener("click",replay);
-btnEdit.addEventListener("click",openModal);
-
-btnYes.addEventListener("click",e=>{
-e.stopPropagation();
-if(outcome)return;
-outcome="yes";
-outcomeTime=0;
-choiceBar.classList.remove("visible");
-triggerTouch(210,190);
-playProposalSong();
-});
-
-btnNo.addEventListener("click",e=>{
-e.stopPropagation();
-if(outcome)return;
-stopAllMusic();
-outcome="no";
-outcomeTime=0;
-choiceBar.classList.remove("visible");
-});
-
-btnCancel.addEventListener("click",closeModal);
-btnSave.addEventListener("click",saveText);
-backdrop.addEventListener("click",e=>{
-if(e.target===backdrop)closeModal();
-});
-
-textInput.addEventListener("keydown",e=>{
-if(e.key==="Enter")saveText();
-if(e.key==="Escape")closeModal();
-});
-
-canvas.addEventListener("pointerdown",e=>{
-if(outcome==="yes"||outcome==="no")return;
-if(!soundEnabled)startPiano();
-else playNote(783.99,1.5,.04);
-const rect=canvas.getBoundingClientRect();
-const lx=((e.clientX-rect.left)/rect.width)*FRAME_W;
-const ly=((e.clientY-rect.top)/rect.height)*FRAME_H;
-triggerTouch(lx,ly);
-});
-
-window.addEventListener("keydown",e=>{
-if(backdrop.classList.contains("open"))return;
-if(e.code==="Space"){e.preventDefault();togglePause()}
-else if(e.key==="r"||e.key==="R")replay();
-else if(e.key==="m"||e.key==="M")toggleSound();
-});
-
-window.addEventListener("resize",()=>{
-resize();
-renderFrame(elapsed);
-});
-
-resize();
-if(rafId)cancelAnimationFrame(rafId);
-rafId=requestAnimationFrame(tick);
-
+  "use strict";
+  const FRAME_W = 420.0, FRAME_H = 720.0, TAU = Math.PI * 2;
+  const NONE_M = 0, MOON_M = 1, STAR_M = 2, COUPLE_M = 3, DRESS_M = 4, RING_M = 5, PHONE_M = 6, PETAL_M = 7, HEART_M = 8, GROUND_M = 9;
+  const WORDS = { [NONE_M]: "·.:", [MOON_M]: "moonlight", [STAR_M]: "*+·", [COUPLE_M]: "loveforever", [DRESS_M]: "alwayswithyou", [RING_M]: "diamond*+", [PHONE_M]: "0101#", [PETAL_M]: "sakurapetal", [HEART_M]: "heartlove", [GROUND_M]: "\\|/ _-" };
+  function mulberry32(seed) { let a = seed >>> 0; return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const rng = mulberry32(77);
+  const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+  const smoothstep = (lo, hi, v) => { const t = clamp((v - lo) / (hi - lo), 0, 1); return t * t * (3 - 2 * t); };
+  const rgbStr = (r, g, b, a = 1) => a >= 0.999 ? `rgb(${r | 0},${g | 0},${b | 0})` : `rgba(${r | 0},${g | 0},${b | 0},${a.toFixed(3)})`;
+  const stars = Array.from({ length: 82 }, () => ({ x: rng() * FRAME_W, y: rng() * 380, phase: rng() * TAU, rate: 0.7 + rng() * 2.2, size: 0.8 + Math.pow(rng(), 2.2) * 3.0, warm: rng() > 0.45 }));
+  const particles = Array.from({ length: 34 }, (_, i) => ({ isHeart: i < 16, x: 40 + rng() * 340, y: rng() * 680, vy: -(12 + rng() * 26), drift: 8 + rng() * 18, phase: rng() * TAU, size: i < 16 ? 7 + rng() * 10 : 8 + rng() * 11, alpha: 0.45 + rng() * 0.55 }));
+  const bursts = [], asciiTrail = [], ribbonTail = [];
+  const TRAIL_CHARS = "loveforeverheart*+·sakura";
+  const TRAIL_COLORS = [[255,198,218],[226,188,255],[255,224,198],[186,226,255],[255,168,198]];
+  let isPtrDown = false, lastPtrX = 0, lastPtrY = 0;
+
+  const canvas = document.getElementById("ascii-canvas"), ctx = canvas.getContext("2d", { alpha: false });
+  const sceneCanvas = document.createElement("canvas"), sceneCtx = sceneCanvas.getContext("2d", { willReadFrequently: true });
+  const kindCanvas = document.createElement("canvas"), kindCtx = kindCanvas.getContext("2d", { willReadFrequently: true });
+  const glowCanvas = document.createElement("canvas"), glowCtx = glowCanvas.getContext("2d");
+  let displayW = 420, displayH = 720, cols = 76, rows = 98, cellW = 5.5, cellH = 7.3, fontPx = 7.8;
+  const kindColor = (k) => { const v = k * 25; return `rgb(${v},${v},${v})`; };
+
+  function resize() {
+    const vw = window.innerWidth, vh = window.innerHeight, aspect = FRAME_W / FRAME_H;
+    let h = vh, w = h * aspect; if (w > vw) { w = vw; h = w / aspect; }
+    displayW = Math.max(260, Math.floor(w)); displayH = Math.max(440, Math.floor(h));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(displayW * dpr); canvas.height = Math.round(displayH * dpr);
+    canvas.style.width = `${displayW}px`; canvas.style.height = `${displayH}px`; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cellH = clamp(displayH / 100, 5.6, 9.0); cellW = cellH * 0.67;
+    cols = Math.max(52, Math.floor(displayW / cellW)); rows = Math.max(72, Math.floor(displayH / cellH));
+    cellW = displayW / cols; cellH = displayH / rows; fontPx = Math.max(5.5, cellH * 1.12);
+    sceneCanvas.width = kindCanvas.width = cols; sceneCanvas.height = kindCanvas.height = rows;
+    glowCanvas.width = Math.max(1, Math.floor(cols * 0.65)); glowCanvas.height = Math.max(1, Math.floor(rows * 0.65));
+  }
+
+  function tagPoly(pts, fillStyle, kind, strokeStyle = null, lw = 0, sx = 1, sy = 1) {
+    const trace = (c) => { c.beginPath(); c.moveTo(pts[0][0] * sx, pts[0][1] * sy); for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0] * sx, pts[i][1] * sy); c.closePath(); };
+    trace(sceneCtx); sceneCtx.fillStyle = fillStyle; sceneCtx.fill();
+    if (strokeStyle && lw > 0) { sceneCtx.strokeStyle = strokeStyle; sceneCtx.lineWidth = lw; sceneCtx.stroke(); }
+    trace(kindCtx); kindCtx.fillStyle = kindColor(kind); kindCtx.fill();
+  }
+  function tagLine(x1, y1, x2, y2, width, color, kind, sx, sy) {
+    sceneCtx.save(); kindCtx.save(); sceneCtx.strokeStyle = color; sceneCtx.lineWidth = width; sceneCtx.lineCap = "round"; sceneCtx.beginPath(); sceneCtx.moveTo(x1 * sx, y1 * sy); sceneCtx.lineTo(x2 * sx, y2 * sy); sceneCtx.stroke();
+    kindCtx.strokeStyle = kindColor(kind); kindCtx.lineWidth = width; kindCtx.lineCap = "round"; kindCtx.beginPath(); kindCtx.moveTo(x1 * sx, y1 * sy); kindCtx.lineTo(x2 * sx, y2 * sy); kindCtx.stroke();
+    sceneCtx.restore(); kindCtx.restore();
+  }
+  function tagCircle(x, y, r, fill, kind, sx, sy) {
+    sceneCtx.fillStyle = fill; sceneCtx.beginPath(); sceneCtx.ellipse(x * sx, y * sy, r * sx, r * sy, 0, 0, TAU); sceneCtx.fill();
+    kindCtx.fillStyle = kindColor(kind); kindCtx.beginPath(); kindCtx.ellipse(x * sx, y * sy, r * sx, r * sy, 0, 0, TAU); kindCtx.fill();
+  }
+  function drawHeartShape(cctx, kctx, x, y, size, color, alpha, sx, sy) {
+    const s = size * sx * 0.55;
+    const draw = (c) => { c.save(); c.translate(x * sx, y * sy); c.beginPath(); c.moveTo(0, s * 0.65); c.bezierCurveTo(-s * 1.15, s * 0.05, -s * 1.05, -s * 0.85, 0, -s * 0.25); c.bezierCurveTo(s * 1.05, -s * 0.85, s * 1.15, s * 0.05, 0, s * 0.65); c.closePath(); c.restore(); };
+    cctx.save(); cctx.globalAlpha = alpha; draw(cctx); cctx.fillStyle = color; cctx.fill(); cctx.restore();
+    if (alpha > 0.2) { draw(kctx); kctx.fillStyle = kindColor(HEART_M); kctx.fill(); }
+  }
+
+  let displayName = "من جهاد إلى مجهول", paused = false, elapsed = 0, lastTs = 0, rafId = null, ringFlare = 0, coupleSway = 0, coupleVel = 0, outcome = null, outcomeTime = 0;
+
+  function triggerTouch(lx, ly) {
+    ringFlare = Math.min(1.6, ringFlare + 1.0); coupleVel += (lx < FRAME_W * 0.5 ? 1 : -1) * 18;
+    for (let i = 0; i < 16; i++) { const ang = Math.random() * TAU, spd = 28 + Math.random() * 78; bursts.push({ x: lx + (Math.random() - 0.5) * 14, y: ly + (Math.random() - 0.5) * 14, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 24, isHeart: i % 3 === 0, size: 7 + Math.random() * 9, life: 1.0, decay: 0.45 + Math.random() * 0.4 }); }
+  }
+  function stepState(dt) {
+    ringFlare = Math.max(0, ringFlare - dt * 1.5); if (outcome && !paused) outcomeTime += dt;
+    coupleVel += (-24 * coupleSway - 3.6 * coupleVel) * dt; coupleSway += coupleVel * dt;
+    for (const p of particles) { p.y += p.vy * dt; if (p.y < -20) { p.y = FRAME_H + 15; p.x = 30 + Math.random() * (FRAME_W - 60); } }
+    for (let i = bursts.length - 1; i >= 0; i--) { const b = bursts[i]; b.life -= b.decay * dt; if (b.life <= 0) { bursts.splice(i, 1); continue; } b.vx *= 1 - 1.5 * dt; b.vy += (20 - b.vy * 0.4) * dt; b.x += b.vx * dt; b.y += b.vy * dt; }
+    for (let i = ribbonTail.length - 1; i >= 0; i--) { ribbonTail[i].life -= dt * 2.2; if (ribbonTail[i].life <= 0) ribbonTail.splice(i, 1); }
+    for (let i = asciiTrail.length - 1; i >= 0; i--) { const tr = asciiTrail[i]; tr.life -= tr.decay * dt; if (tr.life <= 0) { asciiTrail.splice(i, 1); continue; } tr.vx *= 1 - 1.8 * dt; tr.vy -= 14 * dt; tr.x += (tr.vx + Math.sin(elapsed * 5 + i) * 14) * dt; tr.y += tr.vy * dt; }
+  }
+
+  function renderFrame(seconds) {
+    const sx = cols / FRAME_W, sy = rows / FRAME_H, lerp = (a, b, t) => a + (b - a) * t;
+    const intro = smoothstep(0.0, 1.3, seconds), baseKneel = smoothstep(1.6, 3.8, seconds), baseOffer = smoothstep(3.5, 4.9, seconds), breathe = Math.sin(seconds * 1.6);
+    if (!outcome && seconds >= 4.7) choiceBar.classList.add("visible"); else if (outcome || seconds < 4.7) choiceBar.classList.remove("visible");
+
+    const isYes = outcome === "yes", isNo = outcome === "no";
+    const yesReach = isYes ? smoothstep(0.0, 1.1, outcomeTime) : 0, yesHasRing = isYes ? smoothstep(0.95, 1.25, outcomeTime) : 0;
+    const yesRaise = isYes ? smoothstep(1.25, 3.0, outcomeTime) : 0, yesSparkle = isYes ? smoothstep(2.4, 3.5, outcomeTime) : 0;
+    const yesStand = isYes ? smoothstep(3.3, 4.9, outcomeTime) : 0, yesHug = isYes ? smoothstep(4.6, 6.2, outcomeTime) : 0;
+    const yesWalkRight = isYes ? smoothstep(12.2, 16.6, outcomeTime) : 0, yesWalkStride = isYes && outcomeTime > 12.2 && outcomeTime < 17.0 ? Math.sin((outcomeTime - 12.2) * 3.8) : 0;
+    const yesFadeOut = isYes ? smoothstep(12.5, 16.8, outcomeTime) : 0, yesHeartIn = isYes ? smoothstep(16.4, 18.2, outcomeTime) * (1 - smoothstep(24.0, 26.8, outcomeTime)) : 0;
+    const noDrop = isNo ? smoothstep(0.15, 0.95, outcomeTime) : 0, noBounce = isNo ? Math.sin(clamp((outcomeTime - 0.95) / 0.45, 0, 1) * Math.PI) * 14 : 0;
+    const noStand = isNo ? smoothstep(1.6, 3.2, outcomeTime) : 0, noWalk = isNo ? smoothstep(3.3, 7.6, outcomeTime) : 0;
+    const walkStride = isNo && outcomeTime > 3.2 ? Math.sin((outcomeTime - 3.2) * 5.2) : 0;
+    const qMarkAmt = isNo ? smoothstep(6.2, 7.0, outcomeTime) * (1 - smoothstep(9.0, 9.9, outcomeTime)) : 0;
+    const wKneelAmt = isNo ? smoothstep(7.4, 9.6, outcomeTime) : 0, wBowAmt = isNo ? smoothstep(7.0, 8.8, outcomeTime) : 0;
+    const kneelAmt = isYes ? baseKneel * (1 - yesStand) : (isNo ? baseKneel * (1 - noStand) : baseKneel);
+    const offerAmt = isYes ? baseOffer * (1 - smoothstep(1.2, 2.2, outcomeTime)) : (isNo ? baseOffer * (1 - smoothstep(1.0, 2.0, outcomeTime)) : baseOffer);
+
+    sceneCtx.fillStyle = "#000000"; sceneCtx.fillRect(0, 0, cols, rows); kindCtx.fillStyle = kindColor(NONE_M); kindCtx.fillRect(0, 0, cols, rows);
+    const mx = 210, my = 148, mr = 78, moonGlowBoost = 1 + 0.42 * yesSparkle;
+    const halo = sceneCtx.createRadialGradient(mx * sx, my * sy, mr * 0.32 * sx, mx * sx, my * sy, mr * 2.55 * moonGlowBoost * sx);
+    if (isNo) { const mMix = smoothstep(0.5, 3.0, outcomeTime); halo.addColorStop(0, `rgba(${Math.round(lerp(232,162,mMix))},${Math.round(lerp(162,168,mMix))},${Math.round(lerp(190,224,mMix))},${0.45 * intro})`); halo.addColorStop(0.5, `rgba(110,118,176,${0.22 * intro})`); }
+    else { halo.addColorStop(0, `rgba(248,184,206,${(0.48 + 0.22 * yesSparkle) * intro})`); halo.addColorStop(0.5, `rgba(156,112,176,${0.22 * intro})`); }
+    halo.addColorStop(1, "rgba(0,0,0,0)"); sceneCtx.fillStyle = halo; sceneCtx.fillRect(0, 0, cols, rows);
+
+    const moonGrad = sceneCtx.createRadialGradient((mx - 18) * sx, (my - 20) * sy, 5, mx * sx, my * sy, mr * sx);
+    moonGrad.addColorStop(0, isNo ? `rgba(222,226,246,${0.92 * intro})` : `rgba(255,238,228,${0.96 * intro})`);
+    moonGrad.addColorStop(0.65, isNo ? `rgba(164,174,210,${0.76 * intro})` : `rgba(232,190,202,${0.80 * intro})`);
+    moonGrad.addColorStop(1, isNo ? `rgba(104,114,158,${0.52 * intro})` : `rgba(168,118,148,${0.54 * intro})`);
+    tagCircle(mx, my, mr, moonGrad, MOON_M, sx, sy);
+
+    for (const st of stars) {
+      const tw = 0.3 + 0.7 * Math.pow(0.5 + 0.5 * Math.sin(seconds * st.rate + st.phase), 2.5);
+      sceneCtx.fillStyle = st.warm && !isNo ? rgbStr(255, 224, 210, tw * intro) : rgbStr(202, 206, 255, tw * intro);
+      const r = st.size * (0.38 + 0.16 * yesSparkle); sceneCtx.fillRect(st.x * sx - r, st.y * sy - r, r * 2, r * 2);
+      if (tw > 0.55) { kindCtx.fillStyle = kindColor(STAR_M); kindCtx.fillRect(st.x * sx - 0.5, st.y * sy - 0.5, 1, 1); }
+    }
+    const branchColor = rgbStr(118, 86, 98, intro);
+    tagLine(-10, 32, 122, 82, 2.2 * sx, branchColor, GROUND_M, sx, sy); tagLine(52, 54, 92, 108, 1.5 * sx, branchColor, GROUND_M, sx, sy);
+    for (const [bx, by, br] of [[34,48,15],[74,64,17],[112,80,14],[92,108,12],[54,76,11]]) {
+      const swayX = Math.sin(seconds * 1.4 + bx * 0.05) * 3, bGrad = sceneCtx.createRadialGradient((bx + swayX) * sx, by * sy, 1, (bx + swayX) * sx, by * sy, br * sx);
+      bGrad.addColorStop(0, `rgba(255,212,222,${0.95 * intro})`); bGrad.addColorStop(1, `rgba(182,110,132,${0.65 * intro})`); tagCircle(bx + swayX, by, br, bGrad, PETAL_M, sx, sy);
+    }
+    const groundY = 548, gGrad = sceneCtx.createLinearGradient(0, groundY * sy, 0, FRAME_H * sy);
+    gGrad.addColorStop(0, isNo ? `rgba(104,110,148,${0.46 * intro})` : `rgba(146,108,136,${0.48 * intro})`); gGrad.addColorStop(0.28, `rgba(62,48,78,${0.32 * intro})`); gGrad.addColorStop(1, "rgba(18,12,22,0)");
+    sceneCtx.fillStyle = gGrad; sceneCtx.fillRect(0, groundY * sy, cols, (FRAME_H - groundY) * sy); kindCtx.fillStyle = kindColor(GROUND_M); kindCtx.fillRect(0, groundY * sy, cols, 36 * sy);
+    const refGrad = sceneCtx.createRadialGradient(210 * sx, (groundY + 12) * sy, 4, 210 * sx, (groundY + 12) * sy, 128 * sx);
+    refGrad.addColorStop(0, isNo ? `rgba(176,184,224,${0.36 * intro})` : `rgba(252,208,218,${(0.46 + 0.2 * yesSparkle) * intro})`); refGrad.addColorStop(1, "rgba(0,0,0,0)");
+    sceneCtx.fillStyle = refGrad; sceneCtx.fillRect(50 * sx, (groundY - 4) * sy, 320 * sx, 68 * sy);
+
+    const lean = coupleSway * 0.4, manColor = rgbStr(192, 178, 224, intro), manRim = rgbStr(255, 222, 214, intro * 0.88), womanColor = rgbStr(242, 186, 204, intro), womanRim = rgbStr(255, 234, 240, intro * 0.92);
+    const manFootX = 132 + lean * 0.4 + 114 * yesHug - 260 * noWalk + 145 * yesWalkRight, facingDir = isNo && outcomeTime > 3.1 ? -1 : 1;
+    const hipX = lerp(manFootX, manFootX + 12 * facingDir, kneelAmt), hipY = lerp(groundY - 126, groundY - 58, kneelAmt);
+    const mShX = lerp(hipX + 2 * facingDir, hipX + 20 * facingDir, kneelAmt) + lean * 0.3, headDrop = isNo && outcomeTime > 0.6 && outcomeTime < 3.4 ? 10 : 0;
+    const mShY = lerp(groundY - 224, groundY - 148, kneelAmt) + breathe * 1.1 - Math.abs(yesWalkStride) * 3.0;
+    const activeStride = isYes ? yesWalkStride : walkStride, sBack = activeStride * 22, sFront = -activeStride * 22, suitDark = rgbStr(156, 144, 188, intro), shoeCol = rgbStr(124, 116, 152, intro);
+
+    const bKneeX = lerp(manFootX - 6 + sBack * 0.5, manFootX - 10, kneelAmt), bKneeY = lerp(groundY - 64, groundY - 10, kneelAmt), bFootX = lerp(manFootX - 10 + sBack, manFootX - 42, kneelAmt), bFootY = lerp(groundY - 7 - Math.max(0, activeStride) * 9, groundY - 9, kneelAmt);
+    tagLine(hipX - 7, hipY, bKneeX, bKneeY, 13.8 * sx, suitDark, COUPLE_M, sx, sy); tagLine(bKneeX, bKneeY, bFootX, bFootY, 10.4 * sx, suitDark, COUPLE_M, sx, sy);
+    tagPoly([[bFootX - 4 * facingDir, bFootY],[bFootX + 12 * facingDir, bFootY + 2],[bFootX + 13 * facingDir, bFootY + 6.5],[bFootX - 5 * facingDir, bFootY + 6.5]], shoeCol, COUPLE_M, manRim, 0.65, sx, sy);
+    const fKneeX = lerp(manFootX + 10 + sFront * 0.5, manFootX + 42, kneelAmt), fKneeY = lerp(groundY - 62, groundY - 48, kneelAmt), fFootX = lerp(manFootX + 12 + sFront, manFootX + 44, kneelAmt), fFootY = groundY - 7 - Math.max(0, -activeStride) * 9;
+    tagLine(hipX + 7, hipY, fKneeX, fKneeY, 14.2 * sx, manColor, COUPLE_M, sx, sy); tagLine(fKneeX, fKneeY, fFootX, fFootY, 10.6 * sx, manColor, COUPLE_M, sx, sy);
+    tagPoly([[fFootX - 4 * facingDir, fFootY],[fFootX + 13 * facingDir, fFootY + 2],[fFootX + 14 * facingDir, fFootY + 6.5],[fFootX - 5 * facingDir, fFootY + 6.5]], shoeCol, COUPLE_M, manRim, 0.75, sx, sy);
+    tagPoly([[hipX - 16, hipY + 10],[hipX + 16, hipY + 10],[hipX + 13, hipY - 12],[mShX + 22, mShY],[mShX - 21, mShY],[hipX - 13, hipY - 12]], manColor, COUPLE_M, manRim, 0.9, sx, sy);
+    tagPoly([[mShX - 4 * facingDir, mShY],[mShX + 12 * facingDir, mShY],[mShX + 4 * facingDir, mShY + 34]], rgbStr(248, 244, 252, intro * 0.95), DRESS_M, null, 0, sx, sy);
+    tagLine(mShX + 4 * facingDir, mShY + 2, mShX + 4 * facingDir, mShY + 30, 2.2 * sx, rgbStr(96, 82, 134, intro), COUPLE_M, sx, sy);
+    tagCircle(mShX + lerp(2, 9, kneelAmt) * facingDir, mShY - 26 + headDrop * 0.5, 18.5, rgbStr(226, 210, 238, intro), COUPLE_M, sx, sy);
+
+    const mOfferX = lerp(mShX + 16 * facingDir, mShX + 68, offerAmt) + lean * 0.35, mOfferY = lerp(mShY + 44, mShY - 4, offerAmt) + breathe * 1.1;
+    if (yesHug > 0.05) { tagLine(mShX + 16, mShY + 10, mShX + 48 * yesHug + 12, mShY + 34, 8.2 * sx, manColor, COUPLE_M, sx, sy); tagLine(mShX - 14, mShY + 12, mShX + 34 * yesHug, mShY + 42, 7.6 * sx, manColor, COUPLE_M, sx, sy); }
+    else { tagLine(mShX + 14 * facingDir, mShY + 10, mOfferX, mOfferY, 7.8 * sx, manColor, COUPLE_M, sx, sy); const mPhoneX = mShX - 8 * facingDir + offerAmt * 10, mPhoneY = mShY + 38 + breathe * 0.8; tagLine(mShX - 12 * facingDir, mShY + 14, mPhoneX - 4 * facingDir, mPhoneY + 6, 6.8 * sx, manColor, COUPLE_M, sx, sy); tagPoly([[mPhoneX - 4, mPhoneY - 9],[mPhoneX + 8, mPhoneY - 12],[mPhoneX + 11, mPhoneY + 4],[mPhoneX - 1, mPhoneY + 7]], rgbStr(156, 224, 255, intro), PHONE_M, "rgba(255,255,255,0.9)", 0.8, sx, sy); }
+
+    const wx = 290 - lean * 0.3 - 14 * yesHug + 145 * yesWalkRight, wDropY = 82 * wKneelAmt - Math.abs(yesWalkStride) * 3.0, wBowX = -10 * wBowAmt;
+    const wShY = groundY - 184 + wDropY + breathe * 1.2, wHeadY = groundY - 210 + wDropY + 12 * wBowAmt + breathe * 1.2, hemStep = yesWalkStride * 15, hemLift = Math.max(0, Math.abs(yesWalkStride)) * 5;
+    if (yesWalkRight > 0.02) { tagCircle(wx - 8 + hemStep * 0.85, groundY - 4 - Math.max(0, yesWalkStride) * 7, 4.0, rgbStr(198, 152, 178, intro), DRESS_M, sx, sy); tagCircle(wx + 8 - hemStep * 0.85, groundY - 4 - Math.max(0, -yesWalkStride) * 7, 4.0, rgbStr(222, 178, 200, intro), DRESS_M, sx, sy); }
+    tagPoly([[wx - 12, groundY - 154 + wDropY],[wx + 12, groundY - 154 + wDropY],[wx + 24 + 14 * wKneelAmt + hemStep * 0.45, groundY - 94 + wDropY * 0.55],[wx + 46 + 22 * wKneelAmt + hemStep * 0.75, groundY - 4 - hemLift * 0.3],[wx - 38 - 22 * wKneelAmt + hemStep * 0.4, groundY - 4 - hemLift * 0.3],[wx - 22 - 14 * wKneelAmt + hemStep * 0.2, groundY - 94 + wDropY * 0.55]], womanColor, DRESS_M, womanRim, 0.9, sx, sy);
+    tagPoly([[wx - 14 + wBowX * 0.4, wShY],[wx + 14 + wBowX * 0.4, wShY],[wx + 12, groundY - 152 + wDropY],[wx - 12, groundY - 152 + wDropY]], rgbStr(252, 208, 220, intro), DRESS_M, womanRim, 0.8, sx, sy);
+    tagCircle(wx - 2 + wBowX, wHeadY, 16.0, rgbStr(255, 226, 234, intro), DRESS_M, sx, sy);
+    tagPoly([[wx + 3 + wBowX, wHeadY - 14],[wx + 18 + wBowX, wHeadY - 4],[wx + 28 + wBowX * 0.6, wHeadY + 26],[wx + 15 + wBowX * 0.4, wHeadY + 52],[wx + 4 + wBowX * 0.4, wHeadY + 22]], rgbStr(210, 148, 174, intro), COUPLE_M, null, 0, sx, sy);
+    if (yesHug > 0.05) tagLine(wx + 8, wShY + 12, wx - 36 * yesHug + 8, wShY + 32, 6.2 * sx, womanColor, DRESS_M, sx, sy); else tagLine(wx + 8, wShY + 10, wx + 22, wShY + 34 + breathe, 5.8 * sx, womanColor, DRESS_M, sx, sy);
+
+    let wHandX = lerp(wx - 16, mOfferX + 4, yesReach), wHandY = lerp(wShY + 34, mOfferY - 4, yesReach);
+    wHandX = lerp(wHandX, wx - 42, yesRaise); wHandY = lerp(wHandY, wHeadY - 44 + breathe * 1.4, yesRaise);
+    wHandX = lerp(wHandX, wx - 34, yesHug); wHandY = lerp(wHandY, wShY + 26, yesHug);
+    const elbowX = lerp(wx - 10, wHandX, 0.46) - (10 * (1 - yesHug)), elbowY = lerp(wShY + 8, wHandY, 0.52) + 8 * (1 - yesRaise) + 4 * yesHug;
+    tagLine(wx - 10, wShY + 8, elbowX, elbowY, 6.2 * sx, womanColor, DRESS_M, sx, sy); tagLine(elbowX, elbowY, wHandX, wHandY, 5.4 * sx, womanRim, DRESS_M, sx, sy); tagCircle(wHandX, wHandY, 4.2, rgbStr(255, 232, 238, intro), DRESS_M, sx, sy);
+
+    if (offerAmt > 0.08 && !isNo) tagPoly([[mOfferX - 6, mOfferY - 2],[mOfferX + 6, mOfferY - 2],[mOfferX + 7, mOfferY + 6],[mOfferX - 7, mOfferY + 6]], rgbStr(92, 62, 128, offerAmt), COUPLE_M, "rgba(220,196,248,0.85)", 0.65, sx, sy);
+    if (baseOffer > 0.12) {
+      let rx = mOfferX, ry = mOfferY - 6, ringAlpha = baseOffer;
+      if (isYes) { rx = lerp(mOfferX, wHandX, yesHasRing); ry = lerp(mOfferY - 6, wHandY - 5, yesHasRing); }
+      else if (isNo) { rx = lerp(mOfferX, mOfferX + 8, noDrop); ry = lerp(mOfferY - 6, groundY - 6, noDrop * noDrop) - noBounce; ringAlpha = lerp(1.0, 0.35, smoothstep(1.2, 4.5, outcomeTime)); }
+      const bigPulse = (0.76 + 0.24 * Math.sin(seconds * 5.8)) * (1 + 1.45 * yesSparkle + 0.6 * ringFlare), glowRadius = (24 + 56 * yesSparkle + 20 * ringFlare) * bigPulse * (isNo ? 0.55 : 1);
+      const dGlow = sceneCtx.createRadialGradient(rx * sx, ry * sy, 1, rx * sx, ry * sy, glowRadius * sx);
+      dGlow.addColorStop(0, `rgba(255,254,244,${clamp(0.98 * ringAlpha, 0, 1)})`); dGlow.addColorStop(0.28, isNo ? `rgba(176,184,224,${0.32 * ringAlpha})` : `rgba(255,222,238,${clamp((0.55 + 0.35 * yesSparkle) * ringAlpha, 0, 1)})`); dGlow.addColorStop(0.65, `rgba(218,176,255,${clamp(0.32 * yesSparkle * ringAlpha, 0, 1)})`); dGlow.addColorStop(1, "rgba(0,0,0,0)");
+      sceneCtx.fillStyle = dGlow; sceneCtx.fillRect((rx - glowRadius) * sx, (ry - glowRadius) * sy, glowRadius * 2 * sx, glowRadius * 2 * sy);
+      tagCircle(rx, ry, (4.2 + 2.8 * yesSparkle + 1.4 * ringFlare) * (isNo ? 0.72 : 1), rgbStr(255, 252, 238, ringAlpha), RING_M, sx, sy);
+      const arm1 = (11 + 48 * yesSparkle + 18 * ringFlare) * (0.8 + 0.2 * Math.sin(seconds * 6.5)) * sx * 0.72 * (isNo ? 0.45 : 1), arm2 = arm1 * 0.66;
+      sceneCtx.save(); sceneCtx.strokeStyle = `rgba(255,248,236,${clamp(0.96 * ringAlpha, 0, 1)})`; sceneCtx.lineWidth = 1.2 + 0.8 * yesSparkle; sceneCtx.beginPath(); sceneCtx.moveTo(rx * sx - arm1, ry * sy); sceneCtx.lineTo(rx * sx + arm1, ry * sy); sceneCtx.moveTo(rx * sx, ry * sy - arm1); sceneCtx.lineTo(rx * sx, ry * sy + arm1); sceneCtx.stroke();
+      if (yesSparkle > 0.1 || ringFlare > 0.1) { sceneCtx.strokeStyle = `rgba(255,214,232,${clamp(0.85 * yesSparkle + 0.5 * ringFlare, 0, 1)})`; sceneCtx.lineWidth = 0.95; sceneCtx.beginPath(); sceneCtx.moveTo(rx * sx - arm2, ry * sy - arm2); sceneCtx.lineTo(rx * sx + arm2, ry * sy + arm2); sceneCtx.moveTo(rx * sx - arm2, ry * sy + arm2); sceneCtx.lineTo(rx * sx + arm2, ry * sy - arm2); sceneCtx.stroke(); }
+      sceneCtx.restore();
+      if (yesSparkle > 0.05) { for (let k = 0; k < 14; k++) { const ang = seconds * (1.3 + (k % 3) * 0.35) + (TAU * k) / 14, dist = 16 + ((k * 15) % 44) + Math.sin(seconds * 4 + k) * 7, op = (0.4 + 0.6 * Math.pow(0.5 + 0.5 * Math.sin(seconds * 7 + k * 1.9), 2)) * yesSparkle; if (op > 0.25) tagCircle(rx + Math.cos(ang) * dist, ry + Math.sin(ang) * dist, 2.2 + 1.6 * op, rgbStr(255, 236, 224, op), STAR_M, sx, sy); } }
+    }
+    for (const p of particles) { const px = p.x + Math.sin(seconds * 1.2 + p.phase) * p.drift; if (p.isHeart) drawHeartShape(sceneCtx, kindCtx, px, p.y, p.size, rgbStr(255, 168, 198), p.alpha * intro * 0.82, sx, sy); else { sceneCtx.fillStyle = rgbStr(250, 202, 212, p.alpha * intro * 0.72); sceneCtx.beginPath(); sceneCtx.ellipse(px * sx, p.y * sy, p.size * 0.42 * sx, p.size * 0.24 * sy, p.phase + seconds, 0, TAU); sceneCtx.fill(); kindCtx.fillStyle = kindColor(PETAL_M); kindCtx.fillRect(px * sx - 0.5, p.y * sy - 0.5, 1, 1); } }
+    for (const b of bursts) { if (b.isHeart) drawHeartShape(sceneCtx, kindCtx, b.x, b.y, b.size, rgbStr(255, 184, 210), clamp(b.life, 0, 1), sx, sy); else tagCircle(b.x, b.y, b.size * 0.28, rgbStr(255, 236, 224, clamp(b.life * 1.2, 0, 1)), STAR_M, sx, sy); }
+
+    glowCtx.clearRect(0, 0, glowCanvas.width, glowCanvas.height); glowCtx.drawImage(sceneCanvas, 0, 0, glowCanvas.width, glowCanvas.height);
+    ctx.fillStyle = "#000000"; ctx.fillRect(0, 0, displayW, displayH); ctx.save(); ctx.globalAlpha = 0.44; ctx.filter = "blur(11px)"; ctx.drawImage(glowCanvas, 0, 0, displayW, displayH); ctx.restore();
+
+    const colorData = sceneCtx.getImageData(0, 0, cols, rows).data, kindData = kindCtx.getImageData(0, 0, cols, rows).data;
+    ctx.font = `bold ${fontPx.toFixed(1)}px Consolas, "JetBrains Mono", "Courier New", monospace`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    let lettersCount = 0;
+    for (let r = 0; r < rows; r++) {
+      const cy = (r + 0.5) * cellH;
+      for (let c = 0; c < cols; c++) {
+        const idx = (r * cols + c) * 4, rr = colorData[idx], gg = colorData[idx + 1], bb = colorData[idx + 2];
+        if (Math.max(rr, gg, bb) < 14) continue;
+        const kind = clamp(Math.round(kindData[idx] / 25), 0, 9), pool = WORDS[kind] || WORDS[NONE_M], ch = pool[(c + 5 * r) % pool.length], boost = kind === RING_M ? 1.55 : 1.3;
+        ctx.fillStyle = `rgb(${Math.min(255, Math.round(rr * boost))},${Math.min(255, Math.round(gg * boost))},${Math.min(255, Math.round(bb * boost))})`;
+        ctx.fillText(ch, (c + 0.5) * cellW, cy); lettersCount++;
+      }
+    }
+    if (asciiTrail.length > 0) { ctx.save(); ctx.textAlign = "center"; ctx.textBaseline = "middle"; const tx = displayW / FRAME_W, ty = displayH / FRAME_H; for (const tr of asciiTrail) { const a = clamp(tr.life, 0, 1); ctx.font = `bold ${tr.size.toFixed(1)}px Consolas, "JetBrains Mono", monospace`; ctx.fillStyle = rgbStr(tr.color[0], tr.color[1], tr.color[2], a); ctx.shadowColor = rgbStr(tr.color[0], tr.color[1], tr.color[2], a * 0.7); ctx.shadowBlur = 7; ctx.fillText(tr.ch, tr.x * tx, tr.y * ty); } ctx.restore(); }
+    if (qMarkAmt > 0.04) { const qx = (wx - 2) * (displayW / FRAME_W), qy = (wHeadY - 46 - Math.sin(seconds * 3.5) * 4) * (displayH / FRAME_H); ctx.save(); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = `bold ${Math.round(clamp(displayW * 0.11, 34, 52))}px Consolas, "JetBrains Mono", monospace`; ctx.fillStyle = `rgba(210, 218, 255, ${qMarkAmt.toFixed(3)})`; ctx.shadowColor = `rgba(176, 188, 255, ${(qMarkAmt * 0.85).toFixed(3)})`; ctx.shadowBlur = 16; ctx.fillText("?", qx, qy); ctx.restore(); }
+    if (yesFadeOut > 0.01) { ctx.save(); ctx.fillStyle = `rgba(0, 0, 0, ${clamp(yesFadeOut, 0, 1).toFixed(3)})`; ctx.fillRect(0, 0, displayW, displayH); ctx.restore(); }
+    if (yesHeartIn > 0.01) {
+      const bt = (seconds * 1.15) % 1, lub = Math.exp(-Math.pow((bt - 0.18) / 0.055, 2)), dub = 0.65 * Math.exp(-Math.pow((bt - 0.34) / 0.06, 2));
+      const hcx = displayW * 0.5, hcy = displayH * 0.48, hScale = Math.min(displayW, displayH) * 0.0155 * (1 + 0.14 * (lub + dub));
+      ctx.save(); const aura = ctx.createRadialGradient(hcx, hcy, 8, hcx, hcy, hScale * 22); aura.addColorStop(0, `rgba(255, 118, 168, ${(0.36 * yesHeartIn * (1 + 0.3 * lub)).toFixed(3)})`); aura.addColorStop(0.55, `rgba(168, 72, 128, ${(0.14 * yesHeartIn).toFixed(3)})`); aura.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = aura; ctx.fillRect(0, 0, displayW, displayH);
+      const heartWords = "loveheart"; ctx.font = `bold ${Math.max(8, Math.round(Math.max(8, Math.round(hScale * 1.45)) * 1.08))}px Consolas, "JetBrains Mono", monospace`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      let hi = 0;
+      for (let py = -16; py <= 16; py += 1.35) { for (let px = -18; px <= 18; px += 1.25) { const nx = px / 11.5, ny = -py / 10.5, a = nx * nx + ny * ny - 1; if (a * a * a - nx * nx * ny * ny * ny <= 0) { const dist = Math.hypot(nx, ny), bright = clamp(1.12 - dist * 0.42 + 0.25 * (lub + dub), 0.35, 1.0); ctx.fillStyle = `rgba(${Math.min(255, Math.round(255 * bright))},${Math.min(255, Math.round((88 + 90 * (1 - dist * 0.6)) * bright))},${Math.min(255, Math.round((148 + 70 * (1 - dist * 0.5)) * bright))},${(yesHeartIn * clamp(0.65 + 0.35 * bright, 0, 1)).toFixed(3)})`; ctx.fillText(heartWords[hi % heartWords.length], hcx + px * hScale, hcy + py * hScale); hi++; } } }
+      ctx.restore();
+    }
+    const hudSize = clamp(displayW * 0.036, 12, 16), margin = Math.round(displayW * 0.055), lineH = Math.round(hudSize * 1.38), baseTop = displayH - margin - lineH * 2, isArabic = /[\u0600-\u06FF]/.test(displayName);
+    ctx.save(); ctx.direction = isArabic ? "rtl" : "ltr"; ctx.textAlign = isArabic ? "end" : "left"; ctx.textBaseline = "top"; ctx.font = isArabic ? `600 ${Math.round(hudSize * 1.18)}px "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif` : `600 ${hudSize}px Consolas, "JetBrains Mono", "Courier New", monospace`; ctx.fillStyle = "rgb(252,222,230)"; ctx.shadowColor = "rgba(0,0,0,0.92)"; ctx.shadowBlur = 9; ctx.fillText(displayName, margin, baseTop - 3); ctx.restore();
+    ctx.textAlign = "left"; ctx.textBaseline = "top"; ctx.font = `400 ${Math.round(hudSize * 0.88)}px Consolas, "JetBrains Mono", "Courier New", monospace`; ctx.fillStyle = "rgb(148,132,148)"; ctx.fillText(`letters ${lettersCount.toLocaleString()}`, margin, baseTop + lineH);
+  }
+
+  // Music: the MP3 plays only after pressing YES.
+  const proposalSong = new Audio("./Love%20story_converted.mp3");
+  proposalSong.preload = "auto";
+  proposalSong.loop = false;
+
+  let soundEnabled = true;
+
+  function playProposalSong() {
+    if (!soundEnabled) return;
+    proposalSong.currentTime = 0;
+    const playPromise = proposalSong.play();
+    if (playPromise) {
+      playPromise.catch(error => {
+        console.warn("Song playback failed:", error);
+      });
+    }
+  }
+
+  function stopProposalSong() {
+    proposalSong.pause();
+    proposalSong.currentTime = 0;
+  }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    btnSound.textContent = soundEnabled ? "Sound On" : "Sound Off";
+    if (!soundEnabled) {
+      stopProposalSong();
+    } else if (outcome === "yes") {
+      playProposalSong();
+    }
+  }
+
+  function tick(ts) {
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    stepState(dt);
+    if (!paused) elapsed += dt;
+    renderFrame(elapsed);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  const btnSound = document.getElementById("btn-sound"), btnPlay = document.getElementById("btn-play"), btnReplay = document.getElementById("btn-replay"), btnEdit = document.getElementById("btn-edit");
+  const choiceBar = document.getElementById("choice-bar"), btnYes = document.getElementById("btn-yes"), btnNo = document.getElementById("btn-no");
+  const backdrop = document.getElementById("modal-backdrop"), textInput = document.getElementById("text-input"), btnCancel = document.getElementById("btn-cancel"), btnSave = document.getElementById("btn-save");
+
+  try { const saved = localStorage.getItem("proposal_ascii_text"); if (saved) displayName = saved; } catch (_) {}
+
+  function togglePause() {
+    paused = !paused;
+    btnPlay.textContent = paused ? "Play" : "Pause";
+  }
+
+  function replay() {
+    stopProposalSong();
+    elapsed = 0;
+    outcome = null;
+    outcomeTime = 0;
+    choiceBar.classList.remove("visible");
+    paused = false;
+    btnPlay.textContent = "Pause";
+  }
+
+  function openModal() {
+    textInput.value = displayName;
+    backdrop.classList.add("open");
+    setTimeout(() => textInput.focus(), 20);
+  }
+
+  function closeModal() { backdrop.classList.remove("open"); }
+
+  function saveText() {
+    displayName = textInput.value.trim() || "من جهاد إلى مجهول";
+    try { localStorage.setItem("proposal_ascii_text", displayName); } catch (_) {}
+    closeModal();
+  }
+
+  btnSound.addEventListener("click", (e) => {
+    e.stopPropagation();
+    toggleSound();
+  });
+
+  btnPlay.addEventListener("click", togglePause);
+  btnReplay.addEventListener("click", replay);
+  btnEdit.addEventListener("click", openModal);
+
+  btnYes.addEventListener("click", (e) => {
+    e.stopPropagation();
+    outcome = "yes";
+    outcomeTime = 0;
+    choiceBar.classList.remove("visible");
+    triggerTouch(210, 190);
+    playProposalSong();
+  });
+
+  btnNo.addEventListener("click", (e) => {
+    e.stopPropagation();
+    stopProposalSong();
+    outcome = "no";
+    outcomeTime = 0;
+    choiceBar.classList.remove("visible");
+  });
+
+  btnCancel.addEventListener("click", closeModal);
+  btnSave.addEventListener("click", saveText);
+
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop) closeModal();
+  });
+
+  textInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") saveText();
+    if (e.key === "Escape") closeModal();
+  });
+
+  function pointerToLogical(e) {
+    const rect = canvas.getBoundingClientRect();
+    return [((e.clientX - rect.left) / rect.width) * FRAME_W, ((e.clientY - rect.top) / rect.height) * FRAME_H];
+  }
+
+  canvas.addEventListener("pointerdown", (e) => {
+    isPtrDown = true;
+    const [lx, ly] = pointerToLogical(e);
+    lastPtrX = lx;
+    lastPtrY = ly;
+    triggerTouch(lx, ly);
+
+    for (let k = 0; k < 10; k++) {
+      const ang = (TAU * k) / 10 + (Math.random() - 0.5) * 0.3, spd = 45 + Math.random() * 65;
+      bursts.push({ x: lx, y: ly, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 10, isHeart: k % 2 === 0, size: 6 + Math.random() * 8, life: 1.0, decay: 0.75 + Math.random() * 0.35 });
+    }
+  });
+
+  let lastBurstAt = 0;
+
+  canvas.addEventListener("pointermove", (e) => {
+    const [lx, ly] = pointerToLogical(e), vx = (lx - lastPtrX) * 18, vy = (ly - lastPtrY) * 18, dist = Math.hypot(lx - lastPtrX, ly - lastPtrY);
+    lastPtrX = lx;
+    lastPtrY = ly;
+
+    if (isPtrDown || dist > 1.2) {
+      coupleVel += clamp(vx * 0.06, -14, 14);
+      ringFlare = Math.min(1.4, ringFlare + (isPtrDown ? 0.08 : 0.03));
+      if (isPtrDown && ribbonTail.length > 36) ribbonTail.shift();
+    }
+
+    const now = performance.now();
+
+    if (isPtrDown && dist > 2.5 && now - lastBurstAt > 65) {
+      lastBurstAt = now;
+
+      for (let i = 0; i < 4; i++) {
+        const ang = Math.random() * TAU, spd = 16 + Math.random() * 44;
+        bursts.push({ x: lx + (Math.random() - 0.5) * 12, y: ly + (Math.random() - 0.5) * 12, vx: Math.cos(ang) * spd + vx * 0.06, vy: Math.sin(ang) * spd - 16 + vy * 0.04, isHeart: i === 0, size: 6 + Math.random() * 7, life: 1.0, decay: 0.65 + Math.random() * 0.45 });
+      }
+
+      if (bursts.length > 90) bursts.splice(0, bursts.length - 90);
+    }
+  });
+
+  window.addEventListener("pointerup", () => { isPtrDown = false; });
+  window.addEventListener("pointercancel", () => { isPtrDown = false; });
+
+  window.addEventListener("keydown", (e) => {
+    if (backdrop.classList.contains("open")) return;
+    if (e.code === "Space") {
+      e.preventDefault();
+      togglePause();
+    } else if (e.key === "r" || e.key === "R") {
+      replay();
+    } else if (e.key === "m" || e.key === "M") {
+      toggleSound();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    resize();
+    renderFrame(elapsed);
+  });
+
+  resize();
+  if (rafId) cancelAnimationFrame(rafId);
+  rafId = requestAnimationFrame(tick);
 })();
 </script>
 </body>
